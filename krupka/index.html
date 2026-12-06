@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krupka na dlani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday guide for residents: proud, warm, precise
+   IDEA a mining-town wall map and chronicle: spruce slopes, tin, the baroque ochre of Bohosudov
+   PICTURE illustrated scene of Komáří vížka, chairlift, castle ruin and basilica; then a drawn map of the town
+   COLOUR spruce green fields, tin silver support, baroque ochre accent; night = same scene after dark
+   TYPE Bitter (slab, like old mine signage) + Inter
+   LAYOUT hero band: title + figures, scene full width; sections in bands with a sticky one-line nav */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1916);--ink:light-dark(#13211c,#e6ede8);--mut:light-dark(#4f625a,#9fb3aa);--line:light-dark(#d8e0dc,#26382f);--card:light-dark(#f3f6f4,#15231e);--sp:light-dark(#173f30,#0a2219);--sp2:light-dark(#22573f,#123528);--tin:light-dark(#c3ccce,#7d8a8d);--och:light-dark(#d99a1c,#e8b23e);--ochi:light-dark(#3a2a00,#1d1500);--onsp:#eef4ef;--sky1:light-dark(#bcd9e6,#0b1424);--sky2:light-dark(#f4e9cf,#1d2a3a);--r3:light-dark(#9fb9ae,#22374a);--r2:light-dark(#4f7d66,#16302a);--r1:light-dark(#22513c,#0d241c);--win:light-dark(#f7f1de,#ffcf5a);--roof:light-dark(#9c4a32,#4a2a22);--wall:light-dark(#efe6d2,#5d5a50)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Bitter,Georgia,serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:20px}
+p{margin:.4em 0 0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lede{color:var(--mut);max-width:62ch;margin-top:10px}
+.dark{background:var(--sp);color:var(--onsp)}
+.dark .lede{color:#b9cbc1}
+.tinted{background:var(--card)}
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--sp) 94%,transparent);backdrop-filter:blur(8px);color:var(--onsp);border-bottom:1px solid #ffffff1f}
+#stars circle{opacity:0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #stars circle{opacity:.8}}
+:root[data-theme=dark] #stars circle{opacity:.8}
+nav.top .in{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px) 8px max(5vw,16px);max-width:none}
+.brand{font:800 20px Bitter,serif;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand svg{width:26px;height:26px}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;color:#d5e2da}
+.links a:hover,.links a.on{background:#ffffff1a;color:#fff}
+.sbox{position:relative;width:min(260px,34vw)}
+.sbox input{width:100%;height:42px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;padding:0 12px;font-size:16px}
+.sbox input::placeholder{color:#c4d3ca}
+.sbox input:focus{outline:2px solid var(--och);outline-offset:1px}
+.res{position:absolute;right:0;top:48px;width:min(420px,92vw);max-height:60vh;overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px #0004;display:none}
+.res.show{display:block}
+.res button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;cursor:pointer}
+.res button:hover,.res button:focus{background:var(--card)}
+.res small{display:block;color:var(--mut);font-size:13px}
+.hero{padding-bottom:0}
+.htop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(56px,10vw,120px);letter-spacing:-.035em;line-height:.95}
+.hero .lede{font-size:18px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid #ffffff40}
+.figs div{padding:12px 0 10px;border-bottom:1px solid #ffffff26}
+.figs div:nth-child(odd){padding-right:14px}
+.figs b{display:block;font:800 clamp(26px,3.2vw,36px)/1.05 Bitter,serif;color:var(--och);white-space:nowrap}
+.figs span{font-size:14px;color:#c6d6cd}
+.scene{position:relative;height:clamp(260px,36vw,430px);margin:28px calc(-1*max(5vw,16px)) 0}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.today{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.tcard{padding:18px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.tcard .k{font-size:14px;color:var(--mut);font-weight:600}
+.tcard .v{font:700 22px/1.2 Bitter,serif;margin-top:6px}
+.tcard .d{color:var(--mut);font-size:15px;margin-top:6px}
+.big{font:800 clamp(40px,5vw,56px)/1 Bitter,serif;color:var(--och)}
+.ehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.eras{display:flex;height:64px;border-radius:12px;overflow:hidden;margin:8px 0 6px}
+.eras button{border:0;cursor:pointer;position:relative;color:#fff;font-size:13px;font-weight:600;padding:6px;text-align:left;display:flex;align-items:flex-end;overflow:hidden;white-space:nowrap}
+.eras button.off{opacity:.35}
+.eras button:focus-visible{outline:3px solid var(--och);outline-offset:-3px}
+.eticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.elegend{display:flex;flex-wrap:wrap;gap:6px 8px;margin:14px 0 26px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.pbtn:focus-visible,.btn:focus-visible{outline:3px solid var(--och);outline-offset:2px}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(20px,4vw,56px)}
+.tl li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.tl .y{font:800 24px/1.1 Bitter,serif;white-space:nowrap;border-left:4px solid var(--c);padding-left:10px}
+.tl h3{font-size:18px;font-family:Inter,sans-serif;letter-spacing:0;font-weight:700}
+.tl p{color:var(--mut);font-size:15px}
+.tl .src{font-size:13px;color:var(--mut);font-style:italic}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.mapfig{position:relative;height:clamp(420px,62vw,640px);border-radius:16px;overflow:hidden;border:1px solid var(--line);background:light-dark(#eef2e6,#13211c)}
+.mapfig svg{position:absolute;inset:0;width:100%;height:100%}
+.mapfig svg text{paint-order:stroke;stroke:light-dark(#eef2e6,#13211c);stroke-width:4px;stroke-linejoin:round}
+.pin{cursor:pointer}
+.pin:focus{outline:none}
+.pin:focus-visible circle.o{stroke:var(--och);stroke-width:4}
+.mnote{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mut);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:4px 8px;border-radius:6px}
+.detail{position:sticky;top:84px}
+.dcard{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.dpic{height:170px;background:var(--sp);position:relative}
+.dpic svg{position:absolute;inset:0;width:100%;height:100%}
+.dbody{padding:18px 20px 20px}
+.dbody .cat{font-size:14px;font-weight:600;color:var(--mut)}
+.dbody h3{font-size:26px;margin-top:4px}
+.dbody ul{padding-left:18px;margin:10px 0 0;color:var(--mut);font-size:15px}
+.drow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{border:0;border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer;font-weight:600;background:var(--och);color:var(--ochi)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:24px}
+.pbtn{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;min-height:56px}
+.pbtn .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.pbtn.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pbtn small{display:block;color:var(--mut);font-size:13px}
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:24px}
+.parts div{background:var(--bg);padding:18px}
+.parts h3{font-size:19px}
+.parts p{font-size:15px;color:var(--mut)}
+.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.mon{border-radius:14px;padding:14px 16px;background:var(--bg);border:1px solid var(--line)}
+.mon.now{border-color:var(--och);box-shadow:inset 0 0 0 2px var(--och)}
+.mon h3{font-size:18px;display:flex;justify-content:space-between;gap:8px}
+.mon h3 small{font:600 13px Inter,sans-serif;color:var(--och)}
+.ev{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:15px}
+.ev b{display:block;font-weight:600;line-height:1.35}
+.ev span{color:var(--mut);font-size:13px}
+.ev .dt{display:inline-block;font-weight:700;color:var(--ink);margin-right:6px;white-space:nowrap}
+.empty{color:var(--mut);font-size:14px;margin-top:10px}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:24px}
+.person{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:start}
+.person svg{width:76px;height:76px}
+.person .yrs{font-size:14px;color:var(--och);font-weight:700}
+.person p{font-size:15px;color:var(--mut)}
+.facts{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:24px;scrollbar-width:thin}
+.fact{flex:0 0 min(340px,82%);scroll-snap-align:start;border-radius:16px;padding:22px;background:var(--sp2);color:var(--onsp)}
+.fact .big{color:var(--och)}
+.fact h3{margin-top:10px;font-size:20px}
+.fact p{color:#cfe0d6;font-size:15px}
+.fnav{display:flex;gap:8px}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:start}
+.qbox{border-radius:16px;padding:clamp(18px,3vw,30px);background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.qbox .qn{font-size:14px;color:var(--mut);font-weight:600}
+.qbox h3{font-size:clamp(22px,2.6vw,28px);margin:8px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 16px;min-height:48px;cursor:pointer;font-size:16px}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{background:light-dark(#d9f0df,#1c4a2f);border-color:light-dark(#2f8a4c,#5fc47f)}
+.opt.bad{background:light-dark(#f8dcd6,#4a201a);border-color:light-dark(#c0452f,#e0735f)}
+.qfb{min-height:3em;margin-top:14px;color:var(--mut);font-size:15px}
+.qbar{height:8px;border-radius:8px;background:var(--line);margin-top:12px;overflow:hidden}
+.qbar i{display:block;height:100%;background:var(--och);transition:width .3s}
+.score{font:800 clamp(56px,8vw,88px)/1 Bitter,serif;color:var(--och)}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:24px}
+.info h3{font-size:19px;margin-bottom:6px}
+.info ul{list-style:none;padding:0;margin:0}
+.info li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.info li b{white-space:nowrap}
+.src a{color:var(--mut)}
+footer{font-size:14px;color:#b9cbc1}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.fav{color:var(--och)}
+.seat{offset-rotate:0deg}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.moving{display:none}}
+@media(max-width:980px){.today{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.today .tcard:last-child{grid-column:1/-1}.cal{grid-template-columns:repeat(3,minmax(0,1fr))}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}.detail{position:static}.tl{grid-template-columns:minmax(0,1fr)}.quiz{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:640px){.htop{grid-template-columns:minmax(0,1fr)}.cal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sbox{width:44px}.sbox input{padding:0;text-indent:-999px;background:#ffffff14 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") center/20px no-repeat}.sbox input:focus{position:fixed;left:12px;right:12px;top:8px;width:auto;text-indent:0;padding:0 12px;background:var(--sp);z-index:30}.res{position:fixed;left:12px;right:12px;top:56px;width:auto}}
+@media(max-width:600px){.today{grid-template-columns:minmax(0,1fr)}.parts,.people,.info{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:4.4em minmax(0,1fr)}.tl .y{font-size:20px}.eras{height:48px}.eras button{font-size:0}.brand span{display:none}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Hlavní navigace">
+  <div class="in">
+    <a class="brand" href="#domu" aria-label="Krupka na dlani – úvod"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 23 11 6l4 7 3-4 5 14Z" fill="#e8b23e"/><path d="M11 6v-3h3" stroke="#eef4ef" stroke-width="2" fill="none"/></svg><span>Krupka</span></a>
+    <div class="links" id="links">
+      <a href="#dnes">Dnes</a><a href="#historie">Historie</a><a href="#mapa">Mapa a místa</a><a href="#casti">Části města</a><a href="#kalendar">Kalendář</a><a href="#osobnosti">Osobnosti</a><a href="#zajimavosti">Zajímavosti</a><a href="#kviz">Kvíz</a><a href="#info">Praktické</a>
+    </div>
+    <div class="sbox"><input id="q" type="search" placeholder="Hledat v Krupce…" aria-label="Hledat" autocomplete="off"><div class="res" id="res" role="listbox"></div></div>
+  </div>
+</nav>
+
+<header class="band dark hero" id="domu">
+  <div class="in">
+    <div class="htop">
+      <div>
+        <h1>Krupka</h1>
+        <p class="lede">Jedno z nejstarších horních měst v Čechách, pod hřebenem Krušných hor. Sedm století cínu, poutí a hornické krajiny zapsané do světového dědictví UNESCO, přehledně na jednom místě.</p>
+      </div>
+      <div class="figs">
+        <div><b>1330</b><span>první zmínka o městě a hradu</span></div>
+        <div><b>≈ 12 800</b><span>obyvatel (2025)</span></div>
+        <div><b>2019</b><span>zápis na seznam UNESCO</span></div>
+        <div><b>2 348 m</b><span>lanovka na Komáří vížku</span></div>
+      </div>
+    </div>
+    <div class="scene" aria-label="Ilustrace: Komáří vížka s lanovkou, zřícenina hradu Krupka a bazilika v Bohosudově">
+      <svg id="scene" viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+          <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--r2)"/><stop offset="1" stop-color="var(--r1)"/></linearGradient>
+          <g id="tree"><path d="M0-34 9-14H5L13 2H-13L-5-14H-9Z" fill="var(--r1)"/><path d="M0-34 9-14H5L13 2H0Z" fill="#00000026"/><rect x="-1.5" y="2" width="3" height="5" fill="#3b2a1e"/></g>
+          <g id="house"><rect x="-14" y="-18" width="28" height="18" fill="var(--wall)"/><path d="M-17-17 0-32 17-17Z" fill="var(--roof)"/><path d="M0-32 17-17H0Z" fill="#0000001f"/><rect x="-8" y="-12" width="5" height="6" fill="var(--win)"/><rect x="3" y="-12" width="5" height="6" fill="var(--win)"/></g>
+        </defs>
+        <rect width="1200" height="430" fill="url(#sky)"/>
+        <g id="stars"></g>
+        <circle cx="1040" cy="70" r="26" fill="light-dark(#fff6d8,#f4ecd0)" opacity=".9"/>
+        <path d="M0 210 C120 170 230 190 330 165 S520 120 640 130 S860 90 980 120 S1130 150 1200 140 V430 H0Z" fill="var(--r3)"/>
+        <path d="M0 300 C120 270 220 250 330 235 C450 220 560 160 680 110 C720 92 760 78 790 80 C850 85 940 140 1040 170 C1110 190 1160 200 1200 205 V430 H0Z" fill="url(#hill)"/>
+        <path d="M790 80 C850 85 940 140 1040 170 C1110 190 1160 200 1200 205 V430 H790Z" fill="#0000001a"/>
+        <g id="trees"></g>
+        <!-- Komáří vížka -->
+        <g transform="translate(790 80)">
+          <rect x="-16" y="-46" width="32" height="46" fill="var(--wall)"/><rect x="0" y="-46" width="16" height="46" fill="#0000001f"/>
+          <path d="M-21-46 0-70 21-46Z" fill="var(--roof)"/><rect x="-6" y="-36" width="12" height="10" fill="var(--win)"/>
+          <rect x="22" y="-24" width="40" height="24" fill="var(--wall)"/><path d="M19-24 42-38 65-24Z" fill="var(--roof)"/><rect x="30" y="-17" width="8" height="8" fill="var(--win)"/><rect x="46" y="-17" width="8" height="8" fill="var(--win)"/>
+        </g>
+        <!-- chairlift -->
+        <path id="cable" d="M772 92 L430 338" stroke="light-dark(#2c3a35,#a9b6b0)" stroke-width="2" fill="none"/>
+        <path d="M778 98 L436 344" stroke="light-dark(#2c3a35,#a9b6b0)" stroke-width="1.2" fill="none" opacity=".6"/>
+        <g id="pylons"></g>
+        <g id="seats"></g>
+        <!-- castle on spur -->
+        <path d="M150 330 C200 290 250 268 300 262 C350 258 395 280 430 320 V430 H150Z" fill="var(--r1)"/>
+        <g transform="translate(300 262)">
+          <path d="M-56 0V-22h10v-6h8v6h10v-6h8v6h10V0Z" fill="var(--tin)"/>
+          <rect x="-14" y="-62" width="28" height="62" fill="var(--tin)"/><rect x="2" y="-62" width="12" height="62" fill="#0000002a"/>
+          <path d="M-14-62v-8h6v8h5v-8h6v8h5v-8h6v8" fill="var(--tin)"/><rect x="-4" y="-46" width="6" height="12" fill="#0003"/>
+          <path d="M20 0V-30l12 4 10 8V0Z" fill="var(--tin)"/>
+        </g>
+        <!-- town -->
+        <path d="M0 360 C200 340 400 345 600 350 C800 355 1000 330 1200 335 V430 H0Z" fill="light-dark(#cfd9b8,#14271f)"/>
+        <g id="houses"></g>
+        <!-- basilica Bohosudov -->
+        <g transform="translate(930 398)">
+          <rect x="-70" y="-46" width="140" height="46" fill="light-dark(#f0c968,#8a6d2c)"/>
+          <rect x="-28" y="-80" width="56" height="80" fill="light-dark(#f2cf74,#957631)"/>
+          <path d="M-28-80 0-98 28-80Z" fill="light-dark(#e0b44c,#7a5f25)"/>
+          <rect x="-62" y="-104" width="26" height="104" fill="light-dark(#f2cf74,#957631)"/><rect x="36" y="-104" width="26" height="104" fill="light-dark(#e3bb5c,#836728)"/>
+          <path d="M-62-104c0-14 26-14 26 0Z M36-104c0-14 26-14 26 0Z" fill="light-dark(#3d5a50,#2a3f38)"/>
+          <path d="M-49-130v-14 M49-130v-14" stroke="light-dark(#3d5a50,#9fb3aa)" stroke-width="2"/>
+          <path d="M-56-114c0-20 14-20 14 0Z M42-114c0-20 14-20 14 0Z" fill="light-dark(#3d5a50,#2a3f38)" transform="translate(0 0)"/>
+          <rect x="-56" y="-116" width="14" height="4" fill="light-dark(#3d5a50,#2a3f38)"/><rect x="42" y="-116" width="14" height="4" fill="light-dark(#3d5a50,#2a3f38)"/>
+          <path d="M-10 0v-22a10 10 0 0 1 20 0V0Z" fill="#00000040"/>
+          <rect x="-54" y="-78" width="10" height="16" rx="5" fill="var(--win)"/><rect x="44" y="-78" width="10" height="16" rx="5" fill="var(--win)"/><circle cy="-62" r="8" fill="var(--win)"/>
+        </g>
+        <!-- church in town -->
+        <g transform="translate(560 392)">
+          <rect x="-34" y="-34" width="68" height="34" fill="var(--wall)"/><path d="M-38-34 0-52 38-34Z" fill="var(--roof)"/>
+          <rect x="-58" y="-62" width="20" height="62" fill="light-dark(#6e4d33,#3b2a1e)"/><path d="M-62-62 -48-86 -34-62Z" fill="light-dark(#3d5a50,#2a3f38)"/>
+          <rect x="-6" y="-26" width="12" height="16" rx="6" fill="var(--win)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="dnes">
+  <div class="in">
+    <div class="ehead"><h2 id="todayTitle">Dnes v Krupce</h2><p class="lede" style="margin:0">Co se v Krupce slaví, připomíná a chystá právě teď.</p></div>
+    <div class="today">
+      <div class="tcard"><div class="k">Nejbližší událost v kalendáři</div><div class="big" id="tdays">–</div><div class="v" id="tnext"></div><div class="d" id="tnextd"></div></div>
+      <div class="tcard"><div class="k" id="tmonk">Tento měsíc v historii</div><div class="v" id="thist"></div><div class="d" id="thistd"></div></div>
+      <div class="tcard"><div class="k">Moje místa k návštěvě</div><div class="v" id="tfav">Zatím nic</div><div class="d" id="tfavd">Na mapě si hvězdičkou označte místa, která chcete navštívit. Seznam zůstane uložený ve vašem prohlížeči.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tinted" id="historie">
+  <div class="in">
+    <div class="ehead"><div><h2>Sedm století pod horami</h2><p class="lede">Od rýžování cínu přes husitské války a barokní poutě až po zápis do UNESCO. Pás níže je ve skutečném časovém měřítku; klepnutím na období filtrujete události.</p></div></div>
+    <div class="eras" id="eras"></div>
+    <div class="eticks" id="eticks"></div>
+    <div class="elegend" id="elegend"></div>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<section class="band" id="mapa">
+  <div class="in">
+    <div class="ehead"><div><h2>Mapa významných míst</h2><p class="lede">Od hradu na ostrohu přes hornickou krajinu UNESCO až po barokní baziliku. Vyberte místo na mapě nebo v seznamu.</p></div>
+      <div class="elegend" id="pcats" style="margin:0"></div></div>
+    <div class="mapwrap">
+      <div class="mapfig" id="mapfig"><svg id="map" role="img" aria-label="Schematická mapa Krupky s očíslovanými místy"></svg><div class="mnote">Schematická mapa, polohy jsou přibližné</div></div>
+      <div class="detail" id="detail"></div>
+    </div>
+    <div class="plist" id="plist"></div>
+  </div>
+</section>
+
+<section class="band tinted" id="casti">
+  <div class="in">
+    <h2>Jedno město, mnoho obcí</h2>
+    <p class="lede">Dnešní Krupka vznikla postupným slučováním samostatných obcí, hlavně v letech 1960–1961 a 1980. Některé vesnice, jako Habartice a Mohelnice, v 50. letech zanikly.</p>
+    <div class="parts" id="parts"></div>
+  </div>
+</section>
+
+<section class="band" id="kalendar">
+  <div class="in">
+    <div class="ehead"><div><h2>Kalendář tradic a výročí</h2><p class="lede">Opakující se slavnosti, svátky a výročí. Přesné termíny akcí se rok od roku liší, aktuální program zveřejňuje infocentrum na visitkrupka.cz.</p></div>
+      <div class="elegend" id="ccats" style="margin:0"></div></div>
+    <div class="cal" id="cal"></div>
+  </div>
+</section>
+
+<section class="band tinted" id="osobnosti">
+  <div class="in">
+    <h2>Lidé, kteří psali krupskou historii</h2>
+    <div class="people" id="people"></div>
+  </div>
+</section>
+
+<section class="band dark" id="zajimavosti">
+  <div class="in">
+    <div class="ehead"><h2>Věděli jste?</h2><div class="fnav"><button class="btn ghost" id="fprev" aria-label="Předchozí zajímavost">←</button><button class="btn" id="fnext" aria-label="Další zajímavost">→</button></div></div>
+    <div class="facts" id="facts" tabindex="0" aria-label="Zajímavosti, posuňte do stran"></div>
+  </div>
+</section>
+
+<section class="band tinted" id="kviz">
+  <div class="in quiz">
+    <div><h2>Znáte svou Krupku?</h2><p class="lede">Devět otázek ze všeho, co najdete v této aplikaci. Nejlepší výsledek si pamatujeme.</p><div class="score" id="qscore">0/9</div><div class="lede" id="qbest" style="margin-top:4px"></div><div class="qbar"><i id="qbar" style="width:0"></i></div></div>
+    <div class="qbox" id="qbox"></div>
+  </div>
+</section>
+
+<section class="band" id="info">
+  <div class="in">
+    <h2>Praktické informace</h2>
+    <div class="info">
+      <div><h3>Tísňová volání</h3><ul><li>Jednotné evropské číslo <b>112</b></li><li>Hasiči <b>150</b></li><li>Záchranná služba <b>155</b></li><li>Policie ČR <b>158</b></li><li>Městská policie <b>156</b></li></ul></div>
+      <div><h3>Město a turistické informace</h3><ul><li>Městský úřad <b>krupka-mesto.cz</b></li><li>Infocentrum, Husitská ulice <b>visitkrupka.cz</b></li><li>Lanovka a Komáří vížka <b>komarivizka.eu</b></li><li>Kraj, okres <b>Ústecký, Teplice</b></li></ul></div>
+      <div><h3>Jak se dostat</h3><ul><li>Vlak: stanice <b>Krupka-Bohosudov</b></li><li>Do Teplic <b>≈ 5 km</b></li><li>Do Ústí nad Labem <b>≈ 15 km</b></li><li>Hraniční přechod Fojtovice <b>Německo</b></li></ul></div>
+    </div>
+    <details style="margin-top:28px"><summary style="cursor:pointer;font-weight:600">Zdroje a poznámka k údajům</summary>
+      <p class="src lede">Údaje vycházejí z veřejných zdrojů: <a href="https://www.krupka-mesto.cz/historie-mesta/ds-50">Město Krupka – historie</a>, <a href="https://www.visitkrupka.cz/cs/infocentrum/mesto-krupka">Visit Krupka</a>, <a href="https://cs.wikipedia.org/wiki/Bazilika_Panny_Marie_Bolestn%C3%A9_(Bohosudov)">Wikipedie – Bazilika v Bohosudově</a>, <a href="https://www.kr-ustecky.cz/celkem-313-osudu-vyhaslo-pri-pochodu-smrti-u-krupky/d-1723535">Ústecký kraj – pochod smrti</a>, <a href="https://www.kudyznudy.cz/aktivity/lanova-draha-na-komari-vizku">Kudy z nudy – lanovka</a>, <a href="https://www.montanregion-erzgebirge.de/en/welterbe/czech-republic/krupka-mining-cultural-landscape/steinknochen-mining-landscape/alter-martin-stolln.html">Montanregion Erzgebirge</a>. U některých dat se prameny rozcházejí (např. 1305 × 1330, 1425 × po 1434); kde to tak je, uvádíme to u události. Mapa je schematická.</p>
+    </details>
+  </div>
+</section>
+
+<footer class="band dark"><div class="in"><span>Krupka na dlani · průvodce pro obyvatele i návštěvníky</span><span>Zdař Bůh!</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- data ---------- */
+const ERAS=[
+ {id:'stred',n:'Středověké počátky',a:1200,b:1420,c:'#3f7a5f'},
+ {id:'husit',n:'Husitské války',a:1420,b:1436,c:'#a8432f'},
+ {id:'cin',n:'Zlatý věk cínu',a:1436,b:1618,c:'#7d8a8d'},
+ {id:'baroko',n:'Baroko a poutě',a:1618,b:1780,c:'#c98d15'},
+ {id:'prum',n:'Průmysl a lázeňské okolí',a:1780,b:1918,c:'#5c6f9a'},
+ {id:'xx',n:'Dvacáté století',a:1918,b:1989,c:'#7a4d6b'},
+ {id:'dnes',n:'Současnost',a:1989,b:2027,c:'#1f6b4a'}];
+const EV=[
+ [-1,'Cín z potoků','Podle tradice získávali první osadníci cín rýžováním z říčních náplavů už v době bronzové; skutečné hornictví se rozvíjí ve vrcholném středověku.','pravěk'],
+ [1305,'Doly v královské listině','Listina krále Václava II. zmiňuje místo, kde se kope. Některé prameny ji pokládají za první zmínku o Krupce.','datace se v pramenech liší'],
+ [1330,'Hrad a město poprvé v listinách','Jan Lucemburský daroval hrad Krupka (Rosenburg) míšeňskému šlechtici Těmovi z Koldic. O Krupce se poprvé hovoří jako o městě.'],
+ [1331,'Kostel sv. Prokopa','První písemná zmínka o nejstarším hornickém kostele, zasvěceném patronovi horníků.'],
+ [1425,'Nalezení sošky v lípě','Podle legendy dívka z Krupky našla v dutém kmeni lípy sošku Panny Marie Bolestné, kterou ukryly jeptišky prchající před husity. Počátek poutního místa Bohosudov.','legenda, některé prameny uvádějí dobu po roce 1434'],
+ [1433,'Husité dobyli hrad i město','Husitská vojska přitáhla poprvé roku 1426 po bitvě u Ústí, znovu 1429; v dubnu 1433 dobyla hrad i město.'],
+ [1440,'Dřevěná zvonice','Z první poloviny 15. století pochází dřevěná zvonice u gotického kostela Nanebevzetí Panny Marie.','přibližně'],
+ [1477,'Pivo a trhy','Těma V. z Koldic udělil městu právo várečné a právo pořádat týdenní trhy.'],
+ [1520,'Vrchol těžby cínu','V 15. a 16. století zažívá krupské hornictví největší rozkvět a hornická osada se mění ve vzkvétající město.','přibližně'],
+ [1579,'Město kupuje panství','Obec koupila krupské panství včetně hradu; měšťané dlouho usilovali o postavení královského města.'],
+ [1618,'Třicetiletá válka','Válka město zpustošila a těžba v cínových dolech výrazně upadla.'],
+ [1621,'Obnova poutního místa','V letech 1621–1624 je bohosudovské poutní místo obnoveno a začíná jeho barokní rozkvět.'],
+ [1693,'Kolovratská kaple','V Bohosudově vzniká Kolovratská kaple s oltářem s Pietou.'],
+ [1701,'Stavba poutního chrámu','Stavitelé Giulio a Octavio Broggiové staví v letech 1701–1706 barokní poutní kostel Panny Marie Bolestné, dnes baziliku.'],
+ [1735,'Svaté schody','V kostele Nanebevzetí Panny Marie vznikají Svaté schody se sousoším Ecce homo.'],
+ [1812,'Narodil se Ferdinand Arlt','V Horní Krupce se narodil lékař, který se stal jedním ze zakladatelů moderní oftalmologie.'],
+ [1858,'Přijíždí železnice','Bohosudov získává železniční spojení; dnešní stanice Krupka-Bohosudov.'],
+ [1863,'Wolfram','V krupských dolech se začíná těžit wolfram, kov budoucnosti 19. století.'],
+ [1864,'Štola Martin','Schiller a Lewald razí štolu, dnes známou jako Starý Martin, k cínové žíle Lukáš.'],
+ [1898,'Bohosudov povýšen','Bohosudov získává povýšení (prameny uvádějí městys i město).'],
+ [1922,'Konec cínových dolů','Velké doly jsou uzavřeny; drobná těžba v okolí pokračuje až do 80. let 20. století.'],
+ [1938,'Mnichov a zábor','Převážně německé město se stává součástí Sudet; české obyvatelstvo odchází.'],
+ [1945,'Transport smrti','24. dubna zastavil v Bohosudově vlak s 1 880 vězni. Zemřelo zde 313 lidí. Po válce odsun německého obyvatelstva a příchod nových obyvatel z vnitrozemí.','některé prameny uvádějí 25. dubna'],
+ [1948,'Památník 313 obětí','U kostela sv. Prokopa (na Prokopce) je odhalen památník obětem transportu smrti.'],
+ [1952,'Lanovka na Komáří vížku','Zahájen provoz sedačkové lanovky o délce 2 348 m, jedné z nejstarších osobních visutých lanovek v Česku.'],
+ [1960,'Krupka a Bohosudov spolu','Bohosudov se slučuje s Krupkou; další obce se připojují v letech 1960–1961.'],
+ [1970,'Krupská smyčka','Poprvé se koná turistický pochod Krupská smyčka, vzpomínka na oběti transportu smrti.'],
+ [1980,'Připojeny Soběchleby','Soběchleby se stávají součástí Krupky.'],
+ [2000,'Štola Starý Martin otevřena','15. září je štola slavnostně zpřístupněna veřejnosti jako prohlídková.'],
+ [2015,'Štoly kulturní památkou','29. ledna jsou štoly Starý Martin a dědičná štola Dürrholz prohlášeny kulturní památkou.'],
+ [2019,'Světové dědictví UNESCO','6. července je Hornický region Erzgebirge/Krušnohoří včetně Hornické kulturní krajiny Krupka zapsán na seznam UNESCO.'],
+ [2026,'Lanovka po rekonstrukci','Po obnově dolní a horní stanice se lanovka na Komáří vížku znovu otevírá na konci června.']
+].map(([y,t,d,n])=>({y,t,d,n,era:(ERAS.find(e=>y<e.b)||ERAS[0]).id}));
+
+const PCAT={pam:{n:'Památky',c:'#c98d15'},hor:{n:'Hornictví a UNESCO',c:'#5f7377'},pri:{n:'Příroda a výhledy',c:'#2c7a52'},pie:{n:'Pietní místa',c:'#7a4d6b'}};
+const PL=[
+ {id:'hrad',n:'Hrad Krupka',c:'pam',lat:50.6866,lon:13.8632,pic:'castle',s:'Gotická zřícenina na ostrohu nad městem',d:'Hrad zvaný kdysi Rosenburg střežil zemskou stezku do Saska. Poprvé je zmiňován roku 1330, kdy jej Jan Lucemburský daroval Těmovi z Koldic. Z věže a hradeb je jeden z nejkrásnějších výhledů na České středohoří a Teplicko.',k:['Zřícenina s věží a zbytky paláce','Výhled na České středohoří','Krátká procházka z centra']},
+ {id:'npm',n:'Kostel Nanebevzetí Panny Marie',c:'pam',lat:50.6857,lon:13.8598,pic:'church',s:'Gotický městský kostel s dřevěnou zvonicí',d:'Dominanta historického jádra. U kostela stojí dřevěná zvonice z první poloviny 15. století, uvnitř najdete Svaté schody se sousoším Ecce homo z roku 1735. U vchodu připomíná busta lékaře Ferdinanda Arlta.',k:['Dřevěná zvonice, 15. století','Svaté schody, 1735','Busta MUDr. Ferdinanda Arlta']},
+ {id:'husitska',n:'Husitská ulice',c:'pam',lat:50.6843,lon:13.8574,pic:'street',s:'Městská památková zóna a infocentrum',d:'Táhlá hlavní ulice starého horního města stoupá od špitálního kostela vzhůru k Mariánskému náměstí. Lemují ji měšťanské a hornické domy; je jádrem městské památkové zóny a sídlí v ní informační centrum.',k:['Městská památková zóna','Infocentrum','Výchozí bod hornického průvodu']},
+ {id:'duch',n:'Špitální kostel sv. Ducha',c:'pam',lat:50.6828,lon:13.8562,pic:'chapel',s:'Kostelík v dolní části Husitské ulice',d:'Malý špitální kostel stával u někdejšího městského špitálu pro chudé a nemocné. Uzavírá dolní konec Husitské ulice.',k:['Dolní část Husitské ulice','Středověký špitál']},
+ {id:'prokop',n:'Kostel sv. Prokopa a památník 313 obětí',c:'pie',lat:50.6889,lon:13.8552,pic:'memorial',s:'Nejstarší hornický kostel a pietní místo',d:'Kostel zasvěcený patronovi horníků je zmiňován už roku 1331 a do konečné podoby přestavěn roku 1676; dnes je ruinou. Naproti, na takzvané Prokopce, odpočívá 313 obětí transportu smrti z dubna 1945. Pomník z roku 1948 je místem každoroční vzpomínky.',k:['První zmínka 1331','Památník z roku 1948','Pietní akt kolem 24. dubna']},
+ {id:'lanovka',n:'Dolní stanice lanovky',c:'pri',lat:50.6926,lon:13.8604,pic:'lift',s:'Lanová dráha Krupka – Komáří vížka',d:'Sedačková lanovka z roku 1952 je dlouhá 2 348 metrů a překonává převýšení zhruba 480 metrů. Je jednou z nejstarších osobních visutých lanovek v Česku a od roku 2019 součástí světového dědictví. V roce 2026 prošla rekonstrukcí stanic.',k:['Délka 2 348 m','Převýšení ≈ 480 m','V provozu od 1952']},
+ {id:'martin',n:'Štola Starý Martin',c:'hor',lat:50.6995,lon:13.8566,pic:'mine',s:'Prohlídková cínová štola',d:'Štola vyražená roku 1864 vedla k cínové žíle Lukáš. Cín se zde těžil do roku 1922. Veřejnosti je přístupná od 15. září 2000 a s dědičnou štolou Dürrholz je od roku 2015 kulturní památkou.',k:['Vyražena 1864','Prohlídky s průvodcem','Součást UNESCO']},
+ {id:'vizka',n:'Komáří vížka a kaple sv. Wolfganga',c:'hor',lat:50.7066,lon:13.8592,pic:'tower',s:'Vrchol hornické krajiny nad 800 m n. m.',d:'Na hřebeni Krušných hor stojí výletní restaurace s vížkou, nedaleko barokní kaple sv. Wolfganga, patrona horníků. Kolem se rozkládá hornická krajina s propadlinami a haldami, kvůli níž byla Krupka zapsána do UNESCO.',k:['Kaple sv. Wolfganga','Pozůstatky středověkých dolů','Výhled do Čech i Saska']},
+ {id:'bazilika',n:'Bazilika Panny Marie Bolestné',c:'pam',lat:50.6762,lon:13.8708,pic:'basilica',s:'Barokní poutní chrám v Bohosudově',d:'Národní kulturní památka postavená v letech 1701–1706 Giuliem a Octaviem Broggiovými. Kolem chrámu obíhá ambit s kaplemi. Až do konce 19. století šlo o nejnavštěvovanější mariánské poutní místo litoměřické diecéze. U ní stojí budova bývalé jezuitské koleje, dnes biskupské gymnázium.',k:['Postavena 1701–1706','Ambit s kaplemi','Poutní slavnost kolem 15. září']},
+ {id:'kasna',n:'Kašna s lípou v Bohosudově',c:'pam',lat:50.6752,lon:13.8690,pic:'fountain',s:'Připomínka legendy o nalezené sošce',d:'Kašna nedaleko baziliky připomíná legendu o lípě, v jejíž dutině byla nalezena soška Panny Marie Bolestné.',k:['Legenda z roku 1425','Kousek od baziliky']}
+];
+const PARTS=[
+ ['Krupka','Historické horní město s hradem, Husitskou ulicí a gotickým kostelem; správní centrum.'],
+ ['Bohosudov','Poutní místo s barokní bazilikou a gymnáziem, železniční stanice; s Krupkou sloučen roku 1960.'],
+ ['Horní Krupka','Hornická osada na svahu pod Komáří vížkou, rodiště Ferdinanda Arlta.'],
+ ['Fojtovice','Horská ves na hřebeni Krušných hor u hranice se Saskem.'],
+ ['Vrchoslav','Původně zemědělská obec, po objevu hnědého uhlí domov horníků.'],
+ ['Unčín','Pravděpodobně nejstarší z vesnic, které dnes tvoří Krupku.'],
+ ['Maršov','Malá část na východním okraji, ve 20. letech spojená s Unčínem.'],
+ ['Nové Modlany a Soběchleby','Nové Modlany vznikly jako dělnická kolonie; Soběchleby se ke Krupce připojily roku 1980.']];
+const CCAT={trad:{n:'Tradice a slavnosti',c:'#c98d15'},vyr:{n:'Výročí',c:'#5c6f9a'},svat:{n:'Církevní svátky',c:'#7a4d6b'}};
+const CAL=[
+ {m:1,d:29,t:'Výročí prohlášení štol kulturní památkou',c:'vyr',x:'Starý Martin a Dürrholz, 2015'},
+ {m:2,t:'Masopust',c:'trad',x:'Tradiční masopustní veselí, termín se řídí Velikonocemi'},
+ {m:3,t:'Vynášení Morany',c:'trad',x:'Jarní zvyk kolem Velikonoc, březen nebo duben'},
+ {m:4,d:18,t:'Narozeniny Ferdinanda Arlta',c:'vyr',x:'Oftalmolog z Horní Krupky, narozen 1812'},
+ {m:4,d:24,t:'Vzpomínka na oběti transportu smrti',c:'vyr',x:'Pietní akt u památníku na Prokopce, 1945'},
+ {m:7,d:6,t:'Výročí zápisu do UNESCO',c:'vyr',x:'Hornický region Krušnohoří, 2019'},
+ {m:9,t:'Dny světového dědictví',c:'trad',x:'Obvykle v polovině září, se slavnostním hornickým průvodem z Husitské ulice k bazilice'},
+ {m:9,d:15,t:'Panna Marie Bolestná',c:'svat',x:'Hlavní pouť v Bohosudově, Mariánské poutní slavnosti kolem tohoto data; také výročí otevření štoly Starý Martin (2000)'},
+ {m:10,d:31,t:'Sv. Wolfgang',c:'svat',x:'Patron kaple na Komáří vížce a horníků'},
+ {m:12,d:4,t:'Sv. Barbora, patronka horníků',c:'svat',x:'Barborka, tradiční svátek hornických měst'}];
+const MON=['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
+const MONG=['ledna','února','března','dubna','května','června','července','srpna','září','října','listopadu','prosince'];
+const PEOPLE=[
+ ['Těma z Koldic','14. století','Míšeňský šlechtic, kterému roku 1330 daroval Jan Lucemburský hrad Krupka. Rod Koldiců pak město dlouho držel; Těma V. mu roku 1477 udělil právo várečné a trhy.','knight'],
+ ['Giulio a Octavio Broggiové','17.–18. století','Litoměřičtí stavitelé italského původu, autoři barokní poutní baziliky v Bohosudově (1701–1706).','build'],
+ ['MUDr. Ferdinand Arlt','1812–1887','Rodák z Horní Krupky, jeden ze zakladatelů moderní oftalmologie. Do Krupky se rád vracel a léčil místním oči zdarma. Jeho busta stojí u kostela Nanebevzetí Panny Marie.','eye'],
+ ['Josef Klobautschnik','1820–1886','Řídící učitel, ředitel kůru u kostela Nanebevzetí Panny Marie a hudební skladatel. Připomíná jej pamětní deska.','music'],
+ ['Schiller a Lewald','19. století','Podnikatelé, kteří roku 1864 dali vyrazit štolu Martin, jednu z nejdelších ve střední Evropě.','mine'],
+ ['Horníci a jejich patroni','sv. Prokop, sv. Barbora, sv. Wolfgang','Generace anonymních horníků vytvořily krajinu, kterou dnes chrání UNESCO. Jejich patrony připomínají kostel, kaple i nové sochy u baziliky.','lamp']];
+const FACTS=[
+ ['Krupky','Odkud jméno','Jméno města se odvozuje od „krupek“, zrnek cínové rudy. Německy se Krupka jmenovala Graupen.'],
+ ['2 348 m','Babička lanovek','Sedačka vás za zhruba čtvrt hodiny vyveze z města až na hřeben. Lanovka jezdí od roku 1952.'],
+ ['5','Česká místa UNESCO v Krušnohoří','Krupka patří k pěti českým součástem Hornického regionu Erzgebirge/Krušnohoří, vedle Jáchymova, Abertam–Božího Daru–Horní Blatné, Mědníku a Rudé věže smrti.'],
+ ['Sn, W','Nejen cín','V Krupce se po staletí dobýval cín, později i wolfram, stříbro a fluorit.'],
+ ['1838','Lanovka dřív než auto','S nápadem lanové dráhy na Komáří vížku prý přišel hrabě Westfalen už roku 1838. Přípravy začaly 1903, stavbu ale přerušila válka.'],
+ ['2 km','Dlouhá štola','Štola Martin vedená k žíle Lukáš měřila přes dva kilometry a patřila k nejdelším ve střední Evropě.'],
+ ['Maria-Schein','Bohosudov po německu','Pro poutní místo se kolem roku 1665 vžil název Maria-Schein. Česky Bohosudov, podle „Božího soudu“.'],
+ ['1970','Pochod s mementem','Turistický pochod Krupská smyčka se koná od roku 1970 jako vzpomínka na 313 obětí transportu smrti.']];
+const QUIZ=[
+ ['Kterou surovinu proslavila Krupka nejvíce?',['Stříbro','Cín','Uhlí','Zlato'],1,'Krupka je jedním z nejstarších cínových horních měst v Čechách.'],
+ ['V kterém roce byla hornická krajina Krupka zapsána na seznam UNESCO?',['2009','2015','2019','2022'],2,'6. července 2019 jako součást Hornického regionu Erzgebirge/Krušnohoří.'],
+ ['Jak dlouhá je lanovka na Komáří vížku?',['850 m','1 520 m','2 348 m','3 100 m'],2,'2 348 metrů a převýšení zhruba 480 metrů.'],
+ ['Kdo postavil baziliku v Bohosudově?',['Kilián Ignác Dientzenhofer','Giulio a Octavio Broggiové','Jan Blažej Santini','Petr Parléř'],1,'Litoměřičtí stavitelé Broggiové v letech 1701–1706.'],
+ ['Kde podle legendy našli sošku Panny Marie Bolestné?',['Ve studni','V dutině lípy','V šachtě','Pod hradní věží'],1,'Ukryla ji tam jeptiška prchající před husity.'],
+ ['Čím se proslavil rodák Ferdinand Arlt?',['Oční lékařství','Hudba','Architektura','Hornické stroje'],0,'Patří k zakladatelům moderní oftalmologie.'],
+ ['Komu daroval Jan Lucemburský hrad Krupka roku 1330?',['Vilémovi z Pernštejna','Těmovi z Koldic','Albrechtu z Valdštejna','Jindřichovi z Lipé'],1,'Míšeňskému šlechtici Těmovi z Koldic.'],
+ ['Kolik obětí transportu smrti připomíná památník na Prokopce?',['113','213','313','413'],2,'313 vězňů zemřelo v Bohosudově v dubnu 1945.'],
+ ['Kdy se Bohosudov sloučil s Krupkou?',['1898','1945','1960','1990'],2,'Roku 1960; další obce se připojily v následujících letech.']];
+
+/* ---------- small illustrations ---------- */
+const PIC={
+ castle:'<path d="M60 130V82h14v-8h10v8h12v-8h10v8h14v56Z" fill="#c3ccce"/><rect x="88" y="40" width="30" height="90" fill="#c3ccce"/><rect x="104" y="40" width="14" height="90" fill="#0002"/><path d="M88 40v-8h6v8h6v-8h6v8h6v-8h6v8" fill="#c3ccce"/>',
+ church:'<rect x="70" y="80" width="80" height="50" fill="#efe6d2"/><path d="M64 80 110 52 156 80Z" fill="#9c4a32"/><rect x="40" y="58" width="22" height="72" fill="#6e4d33"/><path d="M36 58 51 28 66 58Z" fill="#3d5a50"/><rect x="102" y="100" width="16" height="30" rx="8" fill="#0003"/>',
+ street:'<g fill="#efe6d2"><rect x="20" y="78" width="40" height="52"/><rect x="66" y="66" width="40" height="64"/><rect x="112" y="84" width="40" height="46"/><rect x="158" y="72" width="40" height="58"/></g><g fill="#9c4a32"><path d="M16 78 40 58 64 78Z"/><path d="M62 66 86 44 110 66Z"/><path d="M108 84 132 64 156 84Z"/><path d="M154 72 178 52 202 72Z"/></g><g fill="#f7f1de" opacity=".8"><rect x="30" y="92" width="8" height="10"/><rect x="44" y="92" width="8" height="10"/><rect x="76" y="80" width="8" height="10"/><rect x="90" y="80" width="8" height="10"/><rect x="122" y="96" width="8" height="10"/><rect x="168" y="86" width="8" height="10"/><rect x="182" y="86" width="8" height="10"/></g>',
+ chapel:'<rect x="80" y="76" width="60" height="54" fill="#efe6d2"/><path d="M74 76 110 46 146 76Z" fill="#9c4a32"/><path d="M110 46V30M103 36h14" stroke="#e8b23e" stroke-width="4"/><rect x="102" y="104" width="16" height="26" rx="8" fill="#0003"/>',
+ memorial:'<rect x="80" y="56" width="60" height="74" fill="#c3ccce"/><rect x="110" y="56" width="30" height="74" fill="#0002"/><rect x="90" y="74" width="40" height="26" fill="#1b2b25"/><text x="110" y="93" text-anchor="middle" font-family="Bitter" font-weight="800" font-size="16" fill="#e8b23e">313</text>',
+ lift:'<path d="M20 30 200 120" stroke="#eef4ef" stroke-width="2"/><path d="M80 60v13M150 95v13" stroke="#eef4ef" stroke-width="2"/><rect x="71" y="73" width="18" height="10" rx="3" fill="#e8b23e"/><rect x="141" y="108" width="18" height="10" rx="3" fill="#a8432f"/><path d="M34 134 46 34h6l12 100Z" fill="#7d8a8d"/>',
+ mine:'<path d="M50 130V80a60 60 0 0 1 120 0v50Z" fill="#7d8a8d"/><path d="M74 130V86a36 36 0 0 1 72 0v44Z" fill="#14201b"/><path d="M90 130 100 110h20l10 20" stroke="#e8b23e" stroke-width="3" fill="none"/><text x="110" y="70" text-anchor="middle" font-family="Bitter" font-weight="800" font-size="13" fill="#eef4ef">ZDAŘ BŮH</text>',
+ tower:'<path d="M0 130 110 70 220 130Z" fill="#22573f"/><rect x="96" y="30" width="28" height="46" fill="#efe6d2"/><path d="M90 30 110 8 130 30Z" fill="#9c4a32"/><rect x="128" y="50" width="40" height="26" fill="#efe6d2"/><path d="M124 50 148 36 172 50Z" fill="#9c4a32"/>',
+ basilica:'<rect x="60" y="80" width="100" height="50" fill="#f0c968"/><rect x="92" y="56" width="36" height="74" fill="#f2cf74"/><path d="M92 56 110 42 128 56Z" fill="#e0b44c"/><rect x="58" y="38" width="20" height="92" fill="#f2cf74"/><rect x="142" y="38" width="20" height="92" fill="#e3bb5c"/><path d="M58 38c0-12 20-12 20 0ZM142 38c0-12 20-12 20 0Z" fill="#3d5a50"/><circle cx="110" cy="72" r="6" fill="#f7f1de"/>',
+ fountain:'<ellipse cx="110" cy="122" rx="70" ry="10" fill="#7d8a8d"/><rect x="104" y="80" width="12" height="42" fill="#c3ccce"/><circle cx="110" cy="58" r="40" fill="#3f7a5f"/><circle cx="96" cy="50" r="22" fill="#4f8d6c"/><path d="M84 112q26-14 52 0" stroke="#bcd9e6" stroke-width="4" fill="none"/>'};
+const FACE={
+ knight:'<circle cx="38" cy="38" r="38" fill="#7d8a8d"/><path d="M22 60V34a16 16 0 0 1 32 0v26Z" fill="#c3ccce"/><path d="M28 36h20" stroke="#14201b" stroke-width="4"/>',
+ build:'<circle cx="38" cy="38" r="38" fill="#c98d15"/><path d="M18 58h40V40L38 24 18 40Z" fill="#f7f1de"/><rect x="33" y="44" width="10" height="14" fill="#7a5f25"/>',
+ eye:'<circle cx="38" cy="38" r="38" fill="#5c6f9a"/><path d="M14 38q24-24 48 0q-24 24-48 0Z" fill="#f7f1de"/><circle cx="38" cy="38" r="8" fill="#1d2a3a"/>',
+ music:'<circle cx="38" cy="38" r="38" fill="#7a4d6b"/><path d="M30 54V24l20-4v28" stroke="#f7f1de" stroke-width="4" fill="none"/><circle cx="26" cy="54" r="6" fill="#f7f1de"/><circle cx="46" cy="50" r="6" fill="#f7f1de"/>',
+ mine:'<circle cx="38" cy="38" r="38" fill="#3f7a5f"/><path d="M22 54 50 26M30 22q16 0 26 10" stroke="#f7f1de" stroke-width="5" fill="none"/>',
+ lamp:'<circle cx="38" cy="38" r="38" fill="#173f30"/><path d="M30 26h16l4 28H26Z" fill="#c3ccce"/><circle cx="38" cy="42" r="6" fill="#e8b23e"/><path d="M38 16v10" stroke="#c3ccce" stroke-width="3"/>'};
+
+/* ---------- hero scene ---------- */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const ridgeY=x=>x<790?(x<330?300-(x/330)*65:235-((x-330)/460)*155):80+((x-790)/410)*125;
+let tr='';for(let i=0;i<150;i++){const x=rnd()*1200,y0=ridgeY(x);const y=y0+14+rnd()*(350-y0);if(y>352)continue;if(Math.abs(x-790)<70&&y<130)continue;const s=.55+rnd()*.7;tr+=`<use href="#tree" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})"/>`}
+$('#trees').innerHTML=tr;
+let hs='';for(let i=0;i<34;i++){const x=20+i*35+rnd()*14;if(x>835&&x<1025)continue;if(x>490&&x<620)continue;const y=372+rnd()*40;hs+=`<use href="#house" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${(.8+rnd()*.4).toFixed(2)})"/>`}
+$('#houses').innerHTML=hs;
+let py='';[[772,92],[658,174],[544,256],[430,338]].forEach(([x,y])=>{py+=`<path d="M${x-5} ${y+60}L${x-2} ${y-2}h4l3 ${62}Z" fill="light-dark(#5a6a66,#5d6b66)"/><rect x="${x-9}" y="${y-4}" width="18" height="4" fill="light-dark(#5a6a66,#7d8a8d)"/>`});$('#pylons').innerHTML=py;
+let st='';for(let i=0;i<20;i++){const tx=(i/20);const x=772+(430-772)*tx,y=92+(338-92)*tx;st+=`<g class="moving"><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M0 0v12" stroke="light-dark(#2c3a35,#a9b6b0)" stroke-width="1.4"/><rect x="-6" y="12" width="12" height="6" rx="2" fill="${i%3?'#e8b23e':'#a8432f'}"/></g><animateTransform attributeName="transform" type="translate" from="0 0" to="${(-342/20).toFixed(1)} ${(246/20).toFixed(1)}" dur="3s" repeatCount="indefinite"/></g>`}$('#seats').innerHTML=st;
+let sts='';for(let i=0;i<60;i++){sts+=`<circle cx="${(rnd()*1200).toFixed(0)}" cy="${(rnd()*160).toFixed(0)}" r="${(rnd()*1.4+.4).toFixed(1)}" fill="#fff"/>`}
+$('#stars').innerHTML=sts;
+
+/* ---------- history ---------- */
+let eraOn=null;const Y0=1200,Y1=2027;
+$('#eras').innerHTML=ERAS.map(e=>`<button data-e="${e.id}" style="flex:${e.b-e.a} 1 0;background:${e.c}" title="${esc(e.n)} ${e.a}–${Math.min(e.b,2026)}" aria-label="${esc(e.n)}">${e.b-e.a>120?esc(e.n):''}</button>`).join('');
+$('#eticks').innerHTML=[1200,1400,1600,1800,2026].map(y=>`<span>${y}</span>`).join('');
+const drawLegend=()=>{$('#elegend').innerHTML=`<button class="chip ${eraOn?'':'on'}" data-e="">Všechna období</button>`+ERAS.map(e=>`<button class="chip ${eraOn===e.id?'on':''}" data-e="${e.id}"><i style="background:${e.c}"></i>${esc(e.n)}</button>`).join('');
+ document.querySelectorAll('#eras button').forEach(b=>b.classList.toggle('off',!!eraOn&&b.dataset.e!==eraOn))};
+const drawTL=()=>{const c=Object.fromEntries(ERAS.map(e=>[e.id,e.c]));$('#tl').innerHTML=EV.filter(e=>!eraOn||e.era===eraOn).map(e=>`<li id="ev-${e.y}" style="--c:${c[e.era]}"><div class="y"${e.y<0?' style="font-size:17px"':''}>${e.y<0?'Pravěk':e.y}</div><div><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p>${e.n?`<div class="src">${esc(e.n)}</div>`:''}</div></li>`).join('')};
+const setEra=id=>{eraOn=id||null;drawLegend();drawTL()};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-e]');if(b&&(b.closest('#eras')||b.closest('#elegend')))setEra(b.dataset.e===eraOn?'':b.dataset.e)});
+setEra('');
+
+/* ---------- map ---------- */
+let pcOn=null,sel=store.get('kr-sel','bazilika'),favs=store.get('kr-fav',[]);
+const pcol=p=>PCAT[p.c].c;
+const LON0=13.826,LON1=13.904,LAT0=50.653,LAT1=50.727,KX=Math.cos(50.69*Math.PI/180);
+const VILL=[['Fojtovice',50.7205,13.8735],['Horní Krupka',50.6958,13.8520],['Vrchoslav',50.6792,13.8395],['Unčín',50.6768,13.8860],['Maršov',50.6705,13.8945],['Nové Modlany',50.6668,13.8790],['Soběchleby',50.6595,13.8930],['Bohosudov',50.6722,13.8640],['Krupka',50.6820,13.8510]];
+const svg=$('#map');
+const drawMap=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const gw=(LON1-LON0)*KX,gh=LAT1-LAT0;const k=Math.max(W/gw,H/gh);const ox=(W-gw*k)/2,oy=(H-gh*k)/2;
+ const P=(la,lo)=>[ox+(lo-LON0)*KX*k,oy+(LAT1-la)*k];let o='';
+ const lvls=[50.676,50.684,50.691,50.698,50.705,50.712,50.719];
+ lvls.forEach((L,i)=>{let d='';for(let j=0;j<=40;j++){const lo=LON0+(LON1-LON0)*j/40;const la=L+.0018*Math.sin(j*.55+i*1.3)+.0012*Math.sin(j*1.7+i);const [x,y]=P(la,lo);d+=(j?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}const [x1]=P(0,LON1),[x0]=P(0,LON0);d+=`L${x1} ${-10}L${x0} ${-10}Z`;o+=`<path d="${d}" fill="light-dark(#2f6b4d,#3b7a5a)" opacity="${(.07+i*.03).toFixed(2)}"/>`;});
+ let u='';const uz=[[50.6965,13.8515],[50.7095,13.8535],[50.7095,13.8665],[50.6965,13.8650]].map(([a,b])=>P(a,b));u=`<path d="M${uz.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}Z" fill="#e8b23e22" stroke="#c98d15" stroke-dasharray="6 5" stroke-width="1.5"/>`;const [ux,uy]=uz[1];o+=u+`<text x="${(ux+6).toFixed(1)}" y="${(uy+18).toFixed(1)}" font-size="13" font-weight="700" fill="#a06a08">UNESCO</text>`;
+ const rail=[[50.6738,13.826],[50.6745,13.86],[50.6728,13.904]].map(([a,b])=>P(a,b));o+=`<path d="M${rail.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}" stroke="light-dark(#55605c,#8c9a95)" stroke-width="3" fill="none"/><path d="M${rail.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}" stroke="light-dark(#eef2e6,#13211c)" stroke-width="1.5" stroke-dasharray="6 6" fill="none"/>`;
+ const [rx,ry]=rail[2];o+=`<text x="${(rx-8).toFixed(1)}" y="${(ry-8).toFixed(1)}" text-anchor="end" font-size="13" fill="var(--mut)">železnice</text>`;
+ const a=P(50.6926,13.8604),b=P(50.7066,13.8592);o+=`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="#a8432f" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round"/>`;
+ const fs=W<520?12:14;
+ VILL.forEach(([n,la,lo])=>{const [x,y]=P(la,lo);if(x<20||x>W-20||y<14||y>H-10)return;o+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${fs}" font-style="italic" fill="var(--mut)">${esc(n)}</text>`});
+ [['Krušné hory',50.7225,13.835]].forEach(([n,la,lo])=>{const [x,y]=P(la,lo);o+=`<text x="${Math.max(x,12).toFixed(1)}" y="${y.toFixed(1)}" font-size="${fs+2}" font-weight="700" fill="light-dark(#1f5a3f,#7fc29d)">${n}</text>`});
+ const vis=PL.filter(p=>!pcOn||p.c===pcOn);const r=W<520?11:13;
+ vis.forEach(p=>{const [x,y]=P(p.lat,p.lon);const i=PL.indexOf(p)+1;const on=p.id===sel;o+=`<g class="pin" tabindex="0" role="button" aria-label="${esc(p.n)}" data-p="${p.id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${on?`<circle r="${r+8}" fill="${pcol(p)}" opacity=".25"/>`:''}<circle class="o" r="${r}" fill="${pcol(p)}" stroke="light-dark(#fff,#13211c)" stroke-width="2.5"/><text y="4.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" style="stroke:none">${i}</text></g>`});
+ const sp=PL.find(p=>p.id===sel);if(sp&&vis.includes(sp)){const [x,y]=P(sp.lat,sp.lon);const right=x<W*.6;o+=`<text x="${(x+(right?r+10:-r-10)).toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="${right?'start':'end'}" font-size="${fs+1}" font-weight="700" fill="var(--ink)">${esc(sp.n)}</text>`}
+ svg.innerHTML=o};
+const mapRO=new ResizeObserver(drawMap);mapRO.observe(svg);
+const drawCats=()=>{$('#pcats').innerHTML=`<button class="chip ${pcOn?'':'on'}" data-pc="">Vše</button>`+Object.entries(PCAT).map(([k,v])=>`<button class="chip ${pcOn===k?'on':''}" data-pc="${k}"><i style="background:${v.c}"></i>${v.n}</button>`).join('')};
+const drawList=()=>{$('#plist').innerHTML=PL.map((p,i)=>(!pcOn||p.c===pcOn)?`<button class="pbtn ${p.id===sel?'on':''}" data-p="${p.id}"><span class="n" style="background:${pcol(p)}">${i+1}</span><span>${favs.includes(p.id)?'<span class="fav">★ </span>':''}${esc(p.n)}<small>${esc(p.s)}</small></span></button>`:'').join('')};
+const drawDetail=()=>{const p=PL.find(x=>x.id===sel)||PL[0];const f=favs.includes(p.id);
+ $('#detail').innerHTML=`<div class="dcard"><div class="dpic" style="background:linear-gradient(${pcol(p)},color-mix(in srgb,${pcol(p)} 60%,#0b1a14))"><svg viewBox="0 0 220 140" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="110" cy="134" rx="120" ry="12" fill="#0002"/>${PIC[p.pic]||''}</svg></div><div class="dbody"><div class="cat">${PL.indexOf(p)+1} · ${esc(PCAT[p.c].n)}</div><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><ul>${p.k.map(k=>`<li>${esc(k)}</li>`).join('')}</ul><div class="drow"><button class="btn" id="favb" aria-pressed="${f}">${f?'★ Chci navštívit':'☆ Chci navštívit'}</button><button class="btn ghost" id="nextp">Další místo →</button></div></div></div>`;
+ $('#favb').onclick=()=>{favs=f?favs.filter(x=>x!==p.id):[...favs,p.id];store.set('kr-fav',favs);drawAll();drawToday()};
+ $('#nextp').onclick=()=>{const vis=PL.filter(x=>!pcOn||x.c===pcOn);const i=vis.indexOf(p);selectPlace(vis[(i+1)%vis.length].id)}};
+const drawAll=()=>{drawCats();drawList();drawDetail();drawMap()};
+const selectPlace=id=>{sel=id;store.set('kr-sel',id);drawAll()};
+document.addEventListener('click',ev=>{const p=ev.target.closest('[data-p]');if(p)selectPlace(p.dataset.p);const c=ev.target.closest('[data-pc]');if(c){pcOn=c.dataset.pc||null;const vis=PL.filter(x=>!pcOn||x.c===pcOn);if(!vis.some(x=>x.id===sel))sel=vis[0].id;drawAll()}});
+svg.addEventListener('keydown',ev=>{const p=ev.target.closest('[data-p]');if(p&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();selectPlace(p.dataset.p);setTimeout(()=>{const n=svg.querySelector(`[data-p="${p.dataset.p}"]`);n&&n.focus()},0)}});
+drawAll();
+
+/* ---------- parts, people, facts ---------- */
+$('#parts').innerHTML=PARTS.map(([n,d])=>`<div><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('');
+$('#people').innerHTML=PEOPLE.map(([n,y,d,f])=>`<div class="person"><svg viewBox="0 0 76 76" aria-hidden="true">${FACE[f]}</svg><div><h3>${esc(n)}</h3><div class="yrs">${esc(y)}</div><p>${esc(d)}</p></div></div>`).join('');
+$('#facts').innerHTML=FACTS.map(([b,h,p])=>`<article class="fact"><div class="big">${esc(b)}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('');
+const fscroll=dir=>{const f=$('#facts');const w=f.querySelector('.fact').getBoundingClientRect().width+16;f.scrollBy({left:dir*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+$('#fprev').onclick=()=>fscroll(-1);$('#fnext').onclick=()=>fscroll(1);
+$('#facts').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();fscroll(1)}if(e.key==='ArrowLeft'){e.preventDefault();fscroll(-1)}});
+
+/* ---------- calendar ---------- */
+const now=new Date();const tm=now.getMonth()+1;let ccOn=null;
+const drawCal=()=>{$('#ccats').innerHTML=`<button class="chip ${ccOn?'':'on'}" data-cc="">Vše</button>`+Object.entries(CCAT).map(([k,v])=>`<button class="chip ${ccOn===k?'on':''}" data-cc="${k}"><i style="background:${v.c}"></i>${v.n}</button>`).join('');
+ $('#cal').innerHTML=MON.map((m,i)=>{const evs=CAL.filter(e=>e.m===i+1&&(!ccOn||e.c===ccOn)).sort((a,b)=>(a.d||0)-(b.d||0));return `<div class="mon ${i+1===tm?'now':''}"><h3>${m[0].toUpperCase()+m.slice(1)}${i+1===tm?'<small>teď</small>':''}</h3>${evs.length?evs.map(e=>`<div class="ev" style="border-left:3px solid ${CCAT[e.c].c};padding-left:8px;border-top:0"><b>${e.d?`<span class="dt">${e.d}. ${i+1}.</span>`:''}${esc(e.t)}</b><span>${esc(e.x)}</span></div>`).join(''):'<div class="empty">Bez stálých výročí. Sledujte aktuální program města.</div>'}</div>`}).join('')};
+document.addEventListener('click',ev=>{const c=ev.target.closest('[data-cc]');if(c){ccOn=c.dataset.cc||null;drawCal()}});
+drawCal();
+
+/* ---------- today ---------- */
+const drawToday=()=>{const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ $('#todayTitle').textContent=`Dnes v Krupce, ${now.getDate()}. ${MONG[now.getMonth()]} ${now.getFullYear()}`;
+ const nx=CAL.filter(e=>e.d).map(e=>{let d=new Date(now.getFullYear(),e.m-1,e.d);if(d<t0)d=new Date(now.getFullYear()+1,e.m-1,e.d);return {e,d,n:Math.round((d-t0)/864e5)}}).sort((a,b)=>a.n-b.n)[0];
+ if(nx){$('#tdays').textContent=nx.n===0?'Dnes':nx.n===1?'Zítra':`za ${nx.n} dní`;$('#tnext').textContent=nx.e.t;$('#tnextd').textContent=`${nx.e.d}. ${MONG[nx.e.m-1]} · ${nx.e.x}`}
+ const mh=CAL.filter(e=>e.m===tm);const hist=EV.filter(e=>e.y>0&&e.d.match(new RegExp(MONG[now.getMonth()])));
+ $('#tmonk').textContent=`${MON[now.getMonth()][0].toUpperCase()+MON[now.getMonth()].slice(1)} v krupské historii`;
+ if(hist[0]){$('#thist').textContent=hist[0].y+': '+hist[0].t;$('#thistd').textContent=hist[0].d}
+ else if(mh[0]){$('#thist').textContent=(mh[0].d?mh[0].d+'. '+MONG[mh[0].m-1]+': ':'')+mh[0].t;$('#thistd').textContent=mh[0].x+(mh[1]?` · Také: ${mh.slice(1).map(e=>e.t).join(', ')}.`:'')}
+ else{const pick=EV[(now.getDate()*7)%EV.length];$('#tmonk').textContent='Z krupské kroniky';$('#thist').textContent=(pick.y>0?pick.y+': ':'')+pick.t;$('#thistd').textContent=pick.d}
+ const fp=PL.filter(p=>favs.includes(p.id));$('#tfav').textContent=fp.length?`${fp.length} ${fp.length===1?'místo':fp.length<5?'místa':'míst'}`:'Zatím nic';
+ $('#tfavd').textContent=fp.length?fp.map(p=>p.n).join(' · '):'Na mapě si označte místa, která chcete navštívit. Seznam zůstane uložený ve vašem prohlížeči.'};
+drawToday();
+
+/* ---------- quiz ---------- */
+let qi=0,qs=0,qa=false;const best=store.get('kr-best',null);
+const qBest=()=>{const b=store.get('kr-best',null);$('#qbest').textContent=b!==null?`Váš nejlepší výsledek: ${b} z ${QUIZ.length}`:'Zatím jste kvíz nehráli.'};
+const drawQ=()=>{$('#qscore').textContent=`${qs}/${QUIZ.length}`;$('#qbar').style.width=(qi/QUIZ.length*100)+'%';
+ if(qi>=QUIZ.length){const b=store.get('kr-best',0);if(qs>b)store.set('kr-best',qs);qBest();
+  $('#qbox').innerHTML=`<div class="qn">Hotovo</div><h3>${qs===QUIZ.length?'Bezchybně! Jste pravý krupský patriot.':qs>=6?'Výborně, Krupku znáte dobře.':'Dobrý začátek. Projděte si historii a mapu a zkuste to znovu.'}</h3><button class="btn" id="qre">Hrát znovu</button>`;$('#qre').onclick=()=>{qi=0;qs=0;drawQ()};return}
+ const [q,o]=QUIZ[qi];qa=false;
+ $('#qbox').innerHTML=`<div class="qn">Otázka ${qi+1} z ${QUIZ.length}</div><h3>${esc(q)}</h3><div class="opts">${o.map((t,i)=>`<button class="opt" data-o="${i}">${esc(t)}</button>`).join('')}</div><div class="qfb" id="qfb" aria-live="polite"></div>`};
+$('#qbox').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b&&!qa){qa=true;const [,,ok,ex]=QUIZ[qi];const i=+b.dataset.o;
+ document.querySelectorAll('.opt').forEach(x=>{if(+x.dataset.o===ok)x.classList.add('ok')});if(i!==ok)b.classList.add('bad');else qs++;
+ $('#qscore').textContent=`${qs}/${QUIZ.length}`;$('#qfb').innerHTML=`${i===ok?'Správně. ':'Bohužel. '}${esc(ex)} <button class="btn" id="qnx" style="margin-left:8px">${qi+1<QUIZ.length?'Další otázka':'Výsledek'}</button>`;$('#qnx').onclick=()=>{qi++;drawQ()};$('#qnx').focus()}});
+qBest();drawQ();
+
+/* ---------- search ---------- */
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const IDX=[...EV.map(e=>({t:(e.y>0?e.y+' · ':'')+e.t,s:'Historie',x:e.d,go:()=>{setEra('');location.hash='historie';setTimeout(()=>{const n=document.getElementById('ev-'+e.y);n&&n.scrollIntoView({block:'center'})},50)}})),
+ ...PL.map(p=>({t:p.n,s:'Místo · '+PCAT[p.c].n,x:p.d+' '+p.s,go:()=>{pcOn=null;selectPlace(p.id);document.getElementById('mapa').scrollIntoView()}})),
+ ...PEOPLE.map(p=>({t:p[0],s:'Osobnost · '+p[1],x:p[2],go:()=>document.getElementById('osobnosti').scrollIntoView()})),
+ ...CAL.map(e=>({t:e.t,s:'Kalendář · '+(e.d?e.d+'. '+MONG[e.m-1]:MON[e.m-1]),x:e.x,go:()=>document.getElementById('kalendar').scrollIntoView()})),
+ ...PARTS.map(p=>({t:p[0],s:'Část města',x:p[1],go:()=>document.getElementById('casti').scrollIntoView()})),
+ ...FACTS.map(f=>({t:f[1],s:'Zajímavost',x:f[2]+' '+f[0],go:()=>document.getElementById('zajimavosti').scrollIntoView()}))];
+let hits=[];
+$('#q').addEventListener('input',()=>{const v=norm($('#q').value.trim());const r=$('#res');if(v.length<2){r.classList.remove('show');return}
+ hits=IDX.filter(i=>norm(i.t+' '+i.x).includes(v)).slice(0,12);
+ r.innerHTML=hits.length?hits.map((h,i)=>`<button data-h="${i}">${esc(h.t)}<small>${esc(h.s)}</small></button>`).join(''):'<div style="padding:12px 14px;color:var(--mut)">Nic nenalezeno. Zkuste třeba „cín“, „lanovka“ nebo „1945“.</div>';r.classList.add('show')});
+$('#res').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b){hits[+b.dataset.h].go();$('#res').classList.remove('show');$('#q').value='';$('#q').blur()}});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('#res').classList.remove('show');$('#q').blur()}if(e.key==='Enter'&&hits[0]){hits[0].go();$('#res').classList.remove('show');$('#q').blur()}});
+document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))$('#res').classList.remove('show')});
+
+/* ---------- nav highlight ---------- */
+const navIO=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));const a=document.querySelector(`#links a[href="#${en.target.id}"]`);if(a){const l=$('#links');l.scrollTo({left:a.offsetLeft-l.clientWidth/2+a.clientWidth/2})}}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section.band').forEach(s=>navIO.observe(s));
+}
+</script>
+</body>
+</html>
