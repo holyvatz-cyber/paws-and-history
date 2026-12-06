@@ -187,6 +187,69 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 #lb .cap a{color:#fff}
 #lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:#fff2;color:#fff;font-size:22px;cursor:pointer}
 #lbx{right:16px;top:16px}#lbp{left:16px;top:50%}#lbn{right:16px;top:50%}
+.mine{background:light-dark(#efeae0,#14110d);--rock:light-dark(#8b7f72,#4a4239);--rock2:light-dark(#a39787,#5a5046);--gran:light-dark(#c9a99a,#6e5550);--ore:#e0a526}
+.mhead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.mfigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.mfigs div{padding:12px 14px 10px 0;border-bottom:1px solid var(--line)}
+.mfigs b{display:block;font:800 clamp(24px,3vw,34px)/1.05 Bitter,serif;color:light-dark(#9a6a08,#e8b23e);white-space:nowrap}
+.mfigs span{font-size:14px;color:var(--mut)}
+.msub{font-size:clamp(24px,2.6vw,30px);margin:clamp(36px,5vw,60px) 0 8px}
+.xs{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(16px,2.5vw,28px);margin-top:18px;align-items:start}
+.xfig{border-radius:16px;overflow-x:auto;border:1px solid var(--line);background:light-dark(#dfeef5,#0c1420)}
+.xfig svg{display:block;width:100%;min-width:640px;height:auto}
+.hs{cursor:pointer}
+.hs circle{transition:r .2s}
+.hs:focus{outline:none}
+.hs:focus-visible circle.k{stroke:#e0a526;stroke-width:5}
+.xcard{border-radius:14px;background:var(--bg);border:1px solid var(--line);padding:18px 20px;min-height:190px}
+.xcard .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#a8432f;color:#fff;font-weight:700;margin-right:8px}
+.xcard h4{display:flex;align-items:center;font:700 22px Bitter,serif;margin:0 0 6px}
+.xcard p{color:var(--mut);font-size:15px}
+.xlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.xlist button{border:1px solid var(--line);background:var(--bg);border-radius:999px;min-height:40px;padding:6px 12px;font-size:14px;cursor:pointer}
+.xlist button.on{background:var(--ink);color:var(--bg)}
+.xlist button:focus-visible,.revs button:focus-visible{outline:3px solid var(--och);outline-offset:2px}
+.revs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.rev{border-radius:14px;background:var(--bg);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:6px}
+.rev .de{font-size:13px;color:var(--mut);font-style:italic}
+.rev h4{font:700 21px Bitter,serif;margin:0}
+.rev p{font-size:15px;color:var(--mut);margin:0;flex:1}
+.rev .tags{display:flex;flex-wrap:wrap;gap:4px}
+.rev .tags span{font-size:12.5px;background:var(--card);border-radius:6px;padding:2px 7px}
+.rev button{align-self:flex-start;margin-top:6px}
+.mcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.mtl{list-style:none;margin:16px 0 0;padding:0;border-left:3px solid var(--rock);}
+.mtl li{position:relative;padding:0 0 16px 22px}
+.mtl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--ore);border:3px solid light-dark(#efeae0,#14110d)}
+.mtl b{font:800 18px Bitter,serif;margin-right:8px;white-space:nowrap}
+.mtl p{display:inline;color:var(--mut);font-size:15px}
+.ores{display:grid;gap:10px;margin-top:16px}
+.ore{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
+.ore svg,.ore img{width:64px;height:64px;border-radius:10px;object-fit:cover}
+.ore h4{margin:0;font:700 18px Bitter,serif}
+.ore h4 small{font:500 13px Inter,sans-serif;color:var(--mut);margin-left:6px}
+.ore p{margin:2px 0 0;font-size:14.5px;color:var(--mut)}
+.gloss-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.gloss-top input{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;width:min(420px,100%)}
+.gloss-top input:focus{outline:2px solid var(--och)}
+.gloss-top span{color:var(--mut);font-size:14px}
+.gloss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0 0}
+.gloss div{background:var(--bg);padding:14px 16px}
+.gloss dt{font:700 17px Bitter,serif}
+.gloss dd{margin:3px 0 0;font-size:14.5px;color:var(--mut)}
+.trad,.visit{display:grid;gap:10px;margin-top:16px}
+.tr{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tr h4{margin:0;font:700 18px Bitter,serif}
+.tr p{margin:4px 0 0;font-size:15px;color:var(--mut)}
+.tr ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:var(--mut)}
+@media(max-width:980px){.revs{grid-template-columns:repeat(2,minmax(0,1fr))}.gloss{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.xs,.mcols,.mhead{grid-template-columns:minmax(0,1fr)}.xcard{min-height:0}}
+@media(max-width:600px){.revs,.gloss{grid-template-columns:minmax(0,1fr)}}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.flow{animation:flow 1.2s linear infinite}
+@keyframes fl{from{opacity:.65}to{opacity:1}}
+.flame{animation:fl .5s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.flow,.flame{animation:none}.cart{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mosaic img{transition:none}}
 @media(max-width:980px){.today{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.today .tcard:last-child{grid-column:1/-1}.cal{grid-template-columns:repeat(3,minmax(0,1fr))}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.people{grid-template-columns:repeat(2,minmax(0,1fr))}.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}.detail{position:static}.tl{grid-template-columns:minmax(0,1fr)}.quiz{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.credits{columns:1}}
@@ -199,7 +262,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <div class="in">
     <a class="brand" href="#domu" aria-label="Krupka na dlani – úvod"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 23 11 6l4 7 3-4 5 14Z" fill="#e8b23e"/><path d="M11 6v-3h3" stroke="#eef4ef" stroke-width="2" fill="none"/></svg><span>Krupka</span></a>
     <div class="links" id="links">
-      <a href="#dnes">Dnes</a><a href="#historie">Historie</a><a href="#mapa">Mapa a místa</a><a href="#galerie">Galerie</a><a href="#casti">Části města</a><a href="#kalendar">Kalendář</a><a href="#osobnosti">Osobnosti</a><a href="#zajimavosti">Zajímavosti</a><a href="#kviz">Kvíz</a><a href="#info">Praktické</a>
+      <a href="#dnes">Dnes</a><a href="#historie">Historie</a><a href="#hornictvi">Hornictví</a><a href="#mapa">Mapa a místa</a><a href="#galerie">Galerie</a><a href="#casti">Části města</a><a href="#kalendar">Kalendář</a><a href="#osobnosti">Osobnosti</a><a href="#zajimavosti">Zajímavosti</a><a href="#kviz">Kvíz</a><a href="#info">Praktické</a>
     </div>
     <div class="sbox"><input id="q" type="search" placeholder="Hledat v Krupce…" aria-label="Hledat" autocomplete="off"><div class="res" id="res" role="listbox"></div></div>
   </div>
@@ -241,6 +304,56 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     <div class="eticks"><span>1200</span><span>1400</span><span>1600</span><span>1800</span><span>2026</span></div>
     <div class="elegend" id="elegend"></div>
     <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<section class="band mine" id="hornictvi">
+  <div class="in">
+    <div class="mhead">
+      <div><h2>Město, které vyrostlo z cínu</h2><p class="lede">Krupka je nejstarším cínovým revírem v Krušných horách a podle správců památky UNESCO i ve střední Evropě. Hlubinně se tu kopalo nejpozději od 13. století a doly utvářely město, krajinu i řeč jeho obyvatel.</p></div>
+      <div class="mfigs">
+        <div><b>13. stol.</b><span>nejpozději od té doby hlubinná těžba</span></div>
+        <div><b>150+</b><span>cínových dolů jen v revíru Steinknochen</span></div>
+        <div><b>≈ 32 000 t</b><span>cínu v letech 1500–1620, podle odhadu</span></div>
+        <div><b>1922</b><span>konec těžby cínu</span></div>
+      </div>
+    </div>
+
+    <h3 class="msub">Jak se dobýval cín</h3>
+    <p class="lede">Řez horou od města až na hřeben. Klepněte na číslo a uvidíte, k čemu která část dolu sloužila.</p>
+    <div class="xs">
+      <div class="xfig"><svg id="xsec" viewBox="0 0 1000 560" role="img" aria-label="Řez krupským dolem: žíla, štola, šachta se žentourem, dobývka, pinka, halda, dědičná štola, stoupa a huť"></svg></div>
+      <div class="xside"><div class="xcard" id="xcard" aria-live="polite"></div><div class="xlist" id="xlist"></div></div>
+    </div>
+
+    <h3 class="msub">Čtyři historické revíry</h3>
+    <div class="revs" id="revs"></div>
+
+    <div class="mcols">
+      <div>
+        <h3 class="msub">Hornická kronika</h3>
+        <ol class="mtl" id="mtl"></ol>
+      </div>
+      <div>
+        <h3 class="msub">Co se tu těžilo</h3>
+        <div class="ores" id="ores"></div>
+      </div>
+    </div>
+
+    <h3 class="msub">Hornický slovník</h3>
+    <div class="gloss-top"><input id="gq" type="search" placeholder="Hledat výraz, třeba pinka nebo šichta" aria-label="Hledat v hornickém slovníku" autocomplete="off"><span id="gcount"></span></div>
+    <dl class="gloss" id="gloss"></dl>
+
+    <div class="mcols">
+      <div>
+        <h3 class="msub">Tradice a patroni</h3>
+        <div class="trad" id="trad"></div>
+      </div>
+      <div>
+        <h3 class="msub">Hornictví na vlastní oči</h3>
+        <div class="visit" id="visit"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -303,7 +416,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 
 <section class="band tinted" id="kviz">
   <div class="in quiz">
-    <div><h2>Znáte svou Krupku?</h2><p class="lede">Devět otázek ze všeho, co najdete v této aplikaci. Nejlepší výsledek si pamatujeme.</p><div class="score" id="qscore">0/9</div><div class="lede" id="qbest" style="margin-top:4px"></div><div class="qbar"><i id="qbar" style="width:0"></i></div></div>
+    <div><h2>Znáte svou Krupku?</h2><p class="lede">Dvanáct otázek ze všeho, co najdete v této aplikaci. Nejlepší výsledek si pamatujeme.</p><div class="score" id="qscore">0/12</div><div class="lede" id="qbest" style="margin-top:4px"></div><div class="qbar"><i id="qbar" style="width:0"></i></div></div>
     <div class="qbox" id="qbox"></div>
   </div>
 </section>
@@ -397,6 +510,11 @@ const PL=[
  {id:'vizka',n:'Komáří vížka',c:'hor',lat:50.70669,lon:13.85664,ph:['p21','p34','p22','p28'],pic:'tower',s:'Vrch Komáří hůrka, 809 m n. m.',d:'Na vrcholu Komáří hůrky stojí výletní restaurace s vížkou a horní stanice lanovky. Kolem se rozkládá hornická krajina s propadlinami, haldami a důlním revírem, kvůli níž byla Krupka zapsána do UNESCO. Výhled sahá přes Teplicko až do Českého středohoří.',k:['809 m n. m.','Důlní revír Komáří hůrka','Horní stanice lanovky']},
  {id:'wolfgang',n:'Kaple sv. Wolfganga',c:'hor',lat:50.70629,lon:13.85259,ph:['p23'],pic:'chapel',s:'Hornická kaple na hřebeni',d:'Kaple zasvěcená sv. Wolfgangovi, patronovi horníků, stojí na hřebeni nedaleko Komáří vížky. Hned vedle je kamenný smírčí kříž.',k:['Patron horníků','Smírčí kříž']},
  {id:'bazilika',n:'Bazilika Panny Marie Bolestné',c:'pam',lat:50.68169,lon:13.87201,ph:['p24','p25','p26','p27','p31'],pic:'basilica',s:'Barokní poutní chrám v Bohosudově',d:'Národní kulturní památka postavená v letech 1701–1706 Giuliem a Octaviem Broggiovými. Kolem chrámu obíhá ambit s kaplemi. Až do konce 19. století šlo o nejnavštěvovanější mariánské poutní místo litoměřické diecéze. U ní stojí budova bývalé jezuitské koleje, dnes biskupské gymnázium.',k:['Postavena 1701–1706','Ambit s kaplemi','Poutní slavnost kolem 15. září']},
+ {id:'steinknochen',n:'Důlní revír Steinknochen',c:'hor',lat:50.6930,lon:13.8512,ph:['p19'],pic:'mine',s:'Nejvýznamnější historický revír, přes 150 dolů',d:'Revír nad Krupkou směrem k Horní Krupce. Od středověku do 18. či počátku 19. století v něm pracovalo přes 150 cínových dolů. Vede jím stará hornická stezka z konce 13. století a leží v něm štola Starý Martin.',k:['150+ cínových dolů','Hornická stezka','Součást UNESCO']},
+ {id:'knotel',n:'Důlní revír Knötel',c:'hor',lat:50.6975,lon:13.8652,ph:['p17'],pic:'mine',s:'Plochou největší revír, pod lanovkou',d:'Revír severně od Krupky pod tratí lanovky. Kromě cínu se tu dobývala měď, bismut a později molybden. Od 14. století je posetý povrchovými pracemi a pinkami.',k:['Cín, měď, bismut, molybden','Pinka Zwickenpinge','Pod lanovkou']},
+ {id:'velkapinka',n:'Velká pinka',c:'hor',lat:50.70695,lon:13.85600,ph:[],pic:'mine',s:'Největší propadlina krupského revíru',d:'Obrovská propadlina těsně pod vrcholem Komáří hůrky vznikla zřícením stropů nad vytěženými dutinami. Je největším povrchovým pozůstatkem těžby cínu v celém krupském revíru. Vede k ní naučná stezka s tabulemi.',k:['Pod vrcholem Komáří hůrky','Naučná stezka','Součást UNESCO']},
+ {id:'lukas',n:'Šachta Lukáš',c:'hor',lat:50.70080,lon:13.84896,ph:[],pic:'mine',s:'Šachta na žíle Lukáš',d:'Šachta na cínové žíle Lukáš, ke které v 19. století vedla štola Martin.',k:['Žíla Lukáš','Nad štolou Starý Martin']},
+ {id:'preisselberg',n:'Revír Preisselberg',c:'hor',lat:50.70363,lon:13.84165,ph:[],pic:'mine',s:'Preisselberská pinka a vyhlídka',d:'Třetí historický revír nad Vrchoslaví s Preisselberskou pinkou. Nedaleko je vyhlídka Preisselberg. Ve 20. století na revír navázal fluoritový důl 5. květen (1952–1969).',k:['Preisselberská pinka','Vyhlídka Preisselberg','Fluorit 1952–1969']},
  {id:'kalvarie',n:'Kalvárie a křížová cesta',c:'pam',lat:50.68540,lon:13.87018,ph:[],pic:'chapel',s:'Čtrnáct zastavení nad Bohosudovem',d:'Severně od baziliky stoupá křížová cesta se čtrnácti zastaveními ke kalvárii na svahu nad Bohosudovem.',k:['14 zastavení','Kousek od baziliky']},
  {id:'kysperk',n:'Zřícenina hradu Kyšperk',c:'pri',lat:50.69552,lon:13.88973,ph:[],pic:'castle',s:'Hrad v lesích nad Unčínem, 458 m n. m.',d:'Zbytky středověkého hradu na zalesněném ostrohu nad Unčínem. Vede k němu značená stezka; s hradem se pojí pověsti, mimo jiné o vzniku poutního místa Bohosudov.',k:['458 m n. m.','Značená cesta z Unčína','Pověsti']}
 ];
@@ -449,6 +567,9 @@ const QUIZ=[
  ['Čím se proslavil rodák Ferdinand Arlt?',['Oční lékařství','Hudba','Architektura','Hornické stroje'],0,'Patří k zakladatelům moderní oftalmologie.'],
  ['Odkud nejspíš pochází jméno Krupka?',['Od krupek cínu','Od slova krupý, mohutný','Od jména zakladatele','Od kroupů na polích'],1,'Staročeské krupý znamená mohutný; krupky cínu jsou jen pověst.'],
  ['Kolik obětí transportu smrti připomíná památník na Prokopce?',['113','213','313','413'],2,'313 vězňů zemřelo v Bohosudově v dubnu 1945.'],
+ ['Co je pinka?',['Hornická lampa','Propadlina nad starými doly','Důlní vozík','Pracovní směna'],1,'Pinka vzniká zřícením stropu nad vytěženými prostorami. Velká pinka je pod vrcholem Komáří hůrky.'],
+ ['Který krupský revír byl historicky nejvýznamnější?',['Steinknochen','Knötel','Preisselberg','Kutná Hora'],0,'Ve Steinknochenu pracovalo přes 150 cínových dolů.'],
+ ['Kdy v Krupce skončila těžba cínu?',['1620','1864','1922','1990'],2,'Roku 1922; fluorit se ve Vrchoslavi těžil ještě v letech 1952–1969.'],
  ['Jak vysoká je Komáří hůrka?',['602 m','809 m','1 024 m','1 244 m'],1,'809 metrů nad mořem, s výhledem až do Českého středohoří.']];
 const PIC={
  castle:'<path d="M60 130V82h14v-8h10v8h12v-8h10v8h14v56Z" fill="#c3ccce"/><rect x="88" y="40" width="30" height="90" fill="#c3ccce"/><rect x="104" y="40" width="14" height="90" fill="#0002"/><path d="M88 40v-8h6v8h6v-8h6v8h6v-8h6v8" fill="#c3ccce"/>',
@@ -612,7 +733,7 @@ let qi=0,qs=0,qa=false;
 const qBest=()=>{const b=store.get('kr-best',null);$('#qbest').textContent=b!==null?`Váš nejlepší výsledek: ${b} z ${QUIZ.length}`:'Zatím jste kvíz nehráli.'};
 const drawQ=()=>{$('#qscore').textContent=`${qs}/${QUIZ.length}`;$('#qbar').style.width=(qi/QUIZ.length*100)+'%';
  if(qi>=QUIZ.length){const b=store.get('kr-best',0);if(qs>b)store.set('kr-best',qs);qBest();
-  $('#qbox').innerHTML=`<div class="qn">Hotovo</div><h3>${qs===QUIZ.length?'Bezchybně! Jste pravý krupský patriot.':qs>=6?'Výborně, Krupku znáte dobře.':'Dobrý začátek. Projděte si historii a mapu a zkuste to znovu.'}</h3><button class="btn" id="qre">Hrát znovu</button>`;$('#qre').onclick=()=>{qi=0;qs=0;drawQ()};return}
+  $('#qbox').innerHTML=`<div class="qn">Hotovo</div><h3>${qs===QUIZ.length?'Bezchybně! Jste pravý krupský patriot.':qs>=8?'Výborně, Krupku znáte dobře.':'Dobrý začátek. Projděte si historii a mapu a zkuste to znovu.'}</h3><button class="btn" id="qre">Hrát znovu</button>`;$('#qre').onclick=()=>{qi=0;qs=0;drawQ()};return}
  const [q,o]=QUIZ[qi];qa=false;
  $('#qbox').innerHTML=`<div class="qn">Otázka ${qi+1} z ${QUIZ.length}</div><h3>${esc(q)}</h3><div class="opts">${o.map((t,i)=>`<button class="opt" data-o="${i}">${esc(t)}</button>`).join('')}</div><div class="qfb" id="qfb" aria-live="polite"></div>`};
 $('#qbox').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b&&!qa){qa=true;const [,,ok,ex]=QUIZ[qi];const i=+b.dataset.o;
@@ -640,6 +761,114 @@ $('#q').addEventListener('input',()=>{const v=norm($('#q').value.trim());const r
 $('#res').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b){hits[+b.dataset.h].go();$('#res').classList.remove('show');$('#q').value='';$('#q').blur()}});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('#res').classList.remove('show');$('#q').blur()}if(e.key==='Enter'&&hits[0]){hits[0].go();$('#res').classList.remove('show');$('#q').blur()}});
 document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))$('#res').classList.remove('show')});
+
+/* ---------- mining ---------- */
+const HS=[
+ {id:'zila',n:'Rudní žíla',x:735,y:235,d:'Cínová ruda, hlavně kasiterit (cínovec), se v krupském ložisku vyskytuje v tenkých žilách a v tělesech přeměněné žuly zvané greisen. Horníci žíly sledovali chodbami do hloubky. Nejznámější je žíla Lukáš, ke které vedla štola Martin.'},
+ {id:'stola',n:'Štola',x:585,y:290,d:'Vodorovná chodba ražená ze svahu do hory. Odváděla vodu a rudu šlo vyvážet bez zvedání. Štola Starý Martin z roku 1864 měřila přes dva kilometry; dnes jí vede prohlídková trasa.'},
+ {id:'sachta',n:'Šachta a trejv',x:792,y:205,d:'Svislé důlní dílo. Rudu a vodu z hloubky vytahoval ruční rumpál, u větších dolů žentour poháněný koňmi, kterému horníci říkali trejv (něm. Göpel). Na Komáří hůrce dodnes stojí informační tabule u někdejšího dolu Göpel.'},
+ {id:'dobyvka',n:'Dobývka a sázení ohněm',x:700,y:372,d:'Tvrdou horninu horníci rozpálili ohněm a pak polili vodou, až popraskala. Tak se v krušnohorských dolech dobývalo po staletí, než přišel střelný prach. Vytěžené prostory, dobývky, se rozšiřovaly v obrovské podzemní dutiny.'},
+ {id:'pinka',n:'Pinka',x:868,y:72,d:'Když se strop nad vytěženými dutinami zřítil, vznikla na povrchu propadlina, pinka. Velká pinka těsně pod vrcholem Komáří hůrky je největším povrchovým pozůstatkem těžby cínu v celém krupském revíru.'},
+ {id:'halda',n:'Halda',x:470,y:338,d:'Hlušina, tedy hornina bez rudy, se sypala na haldy u ústí štol a šachet. Svahy nad Krupkou jsou jimi posety dodnes, většinou už zarostly lesem.'},
+ {id:'dedicna',n:'Dědičná štola',x:520,y:444,d:'Nejníže položená štola, která odvodňovala celý důl. Bez ní by doly zatopila podzemní voda. K pamětihodnostem krupského hornictví patří dědičná štola Dürrholz, od roku 2015 kulturní památka.'},
+ {id:'hunt',n:'Hunt',x:640,y:258,d:'Důlní vozík, ve kterém se ruda vyvážela ze štoly. Ve skanzenu důlní techniky u štoly Starý Martin uvidíte vozíky, lokomotivy a další důlní stroje.'},
+ {id:'stoupa',n:'Stoupa a prádlo',x:262,y:388,d:'Rudu drtily těžké dřevěné pěchy stoupy poháněné vodním kolem. Rozdrcená ruda se pak propírala tekoucí vodou, aby se těžký cínovec oddělil od lehčí hlušiny.'},
+ {id:'hut',n:'Huť',x:110,y:352,d:'V huti se vypražený cínový koncentrát tavil s dřevěným uhlím. Krupka patřila v pozdním středověku k předním světovým producentům cínu; ve městě pracovali cínaři, konváři i další řemeslníci.'},
+ {id:'stezka',n:'Hornická stezka',x:395,y:352,d:'Stará stezka z konce 13. století spojuje Krupku s Horní Krupkou přes revír Steinknochen. Horníci po ní chodili na šichtu a nosila se po ní ruda.'}];
+const REV=[
+ {n:'Steinknochen',de:'nad Krupkou směrem k Horní Krupce',d:'Historicky nejvýznamnější revír. Od středověku do 18. či počátku 19. století v něm pracovalo přes 150 cínových dolů. Důlní míry tu dokládá horní řád z roku 1487. Leží v něm štola Starý Martin a vede jím stará hornická stezka.',t:['cín','150+ dolů','Starý Martin'],p:'steinknochen'},
+ {n:'Knötel',de:'severně od Krupky, pod lanovkou',d:'Plochou největší revír. Kromě cínu se tu v menší míře dobývala měď a bismut, později molybden. Od 14. století je posetý povrchovými pracemi, například pinkou Zwickenpinge a díly na žíle Mahler.',t:['cín','měď','bismut','molybden'],p:'knotel'},
+ {n:'Komáří hůrka',de:'německy Mückenberg, vrchol 809 m',d:'Revír na hřebeni s Velkou pinkou, největším povrchovým pozůstatkem těžby v celém krupském revíru. V letech 1514–1518 dostal horní předpisy odvozené od krupských. Naučná stezka vede kolem dolu Göpel a revíru Günther ke kapli sv. Wolfganga.',t:['cín','Velká pinka','kaple sv. Wolfganga'],p:'velkapinka'},
+ {n:'Preisselberg',de:'nad Vrchoslaví',d:'Třetí historický revír s Preisselberskou pinkou a vyhlídkou. Ve 20. století na něj navázal fluoritový důl 5. květen, kde se v letech 1952–1969 vytěžilo přes 320 tisíc tun suroviny.',t:['cín','molybden','fluorit'],p:'preisselberg'}];
+const MEV=[
+ ['Doba bronzová','Podle tradice se cín získává rýžováním z náplavů Krupského potoka.'],
+ ['13. století','Nejpozději nyní začíná hlubinná těžba cínové rudy.'],
+ ['konec 13. stol.','Vzniká hornická stezka mezi Krupkou a Horní Krupkou.'],
+ ['1305','Listina Václava II. zmiňuje místo, kde se kope.'],
+ ['1464','Krupka dostává první horní předpisy pro východní část českého Krušnohoří.'],
+ ['1487','Horní řád, jehož opis se dochoval, dokládá rozkvět těžby a důlní míry.'],
+ ['1514–1518','Podle krupského vzoru vznikají horní řády pro Altenberg, Geising a Komáří hůrku.'],
+ ['1500–1620','Vrchol těžby; podle jednoho odhadu se vyrobilo asi 32 000 tun cínu.'],
+ ['1618–1648','Třicetiletá válka a odbyt cínu se zadrhává; těžba upadá.'],
+ ['1863','Začíná těžba wolframu jako doplňkové suroviny.'],
+ ['1864','Schiller a Lewald razí štolu Martin k žíle Lukáš.'],
+ ['1914–1918','Za první světové války se v Krupce vojensky těží wolframový koncentrát.'],
+ ['1922','Těžba cínu v Krupce končí.'],
+ ['1952–1969','Ve Vrchoslavi se těží fluorit, přes 320 tisíc tun suroviny.'],
+ ['80. léta','V okolí končí poslední hornická činnost.'],
+ ['2000','15. září se otevírá prohlídková štola Starý Martin.'],
+ ['2019','6. července zápis Hornické kulturní krajiny Krupka do UNESCO.'],
+ ['2024','Při hornickém průvodu jsou u baziliky požehnány nové sochy patronů horníků, sv. Barbory a sv. Wolfganga.']];
+const ORE=[
+ ['Kasiterit','cínovec · SnO₂','Hlavní ruda cínu: těžký, tmavě hnědý až černý nerost. Kvůli němu Krupka vznikla.','#3b2a1e','#8a6a4a'],
+ ['Wolframit','(Fe,Mn)WO₄','Ruda wolframu, těžená od roku 1863 a za první světové války pro zbrojní výrobu.','#2a2a2e','#6c6c78'],
+ ['Molybdenit','MoS₂','Měkký, olověně šedý nerost; dobýval se v revíru Knötel a zkoumal se u Vrchoslavi.','#5b6470','#b8c2cc'],
+ ['Fluorit','kazivec · CaF₂','Ve 20. století hlavní surovina Vrchoslavi; krupské fluority jsou dnes ceněné sběratelské vzorky.','#5a3d8a','#b49ae0'],
+ ['Měď a bismut','vedlejší kovy','V menší míře se získávaly v revíru Knötel spolu s cínem.','#7a4a22','#d39056']];
+const GLOSS=[
+ ['Fárat','Sjíždět nebo sestupovat do dolu, pracovat v podzemí.'],['Šichta','Pracovní směna horníka.'],['Havíř','Horník, který dobývá rudu v podzemí.'],
+ ['Perkmistr','Horní mistr, královský úředník, který spravoval doly v revíru a rozhodoval spory.'],['Hutman','Důlní správce a dozorce nad prací v jednom dole.'],['Revír','Území s doly na jednom ložisku, například Steinknochen nebo Knötel.'],
+ ['Štola','Vodorovná nebo mírně stoupající chodba ražená ze svahu.'],['Šachta','Svislé nebo strmé důlní dílo z povrchu do hloubky.'],['Dědičná štola','Nejnižší štola, která odvodňuje celý důl.'],
+ ['Žíla','Puklina v hornině vyplněná rudou nebo nerosty.'],['Greisen','Žula přeměněná horkými roztoky; v Krupce v ní leží cínová a wolframová ruda.'],['Dobývka','Prostor v podzemí, odkud se vytěžila ruda.'],
+ ['Pinka','Propadlina na povrchu nad zřícenými starými doly.'],['Halda','Násyp hlušiny u ústí štoly nebo šachty.'],['Hlušina','Hornina bez užitečné rudy.'],
+ ['Kutat','Hledat rudu zkusmými jámami a rýhami; místo hledání je kutiště.'],['Rýžování','Získávání těžkých zrn rudy propíráním náplavů ve vodě.'],['Sázení ohněm','Rozpalování horniny ohněm a polévání vodou, až popraská.'],
+ ['Stoupa','Zařízení s dřevěnými pěchy poháněné vodním kolem, které drtilo rudu.'],['Huť','Provoz, kde se z rudy taví kov.'],['Hunt','Důlní vozík na vyvážení rudy a hlušiny.'],
+ ['Trejv','Žentour, koňmi poháněný vrátek nad šachtou (něm. Göpel).'],['Kahan','Hornická lampa; dříve na olej, později karbidová.'],['Horní řád','Soubor pravidel pro hornictví v revíru: důlní míry, práva a povinnosti.'],
+ ['Želízko a kladívko','Zkřížené hornické nářadí, symbol hornictví; na mapách označuje doly.'],['Zdař Bůh','Tradiční hornický pozdrav, přání šťastného návratu z dolu.'],['Barborka','Svátek sv. Barbory, patronky horníků, 4. prosince.']];
+const TRAD=[
+ ['Zdař Bůh!','Tradiční pozdrav horníků. V Krupce ho uslyšíte při průvodech, na Barborku i na konci této stránky.'],
+ ['Patroni horníků','Sv. Prokop má v Krupce nejstarší hornický kostel, sv. Wolfgang kapli na hřebeni a sv. Barbora svátek 4. prosince. Sochy sv. Barbory a sv. Wolfganga stojí od roku 2024 u baziliky.'],
+ ['Slavnostní hornický průvod','Při Dnech světového dědictví v polovině září jde průvod od infocentra v Husitské ulici k bazilice v Bohosudově. Jdou v něm hornické spolky v uniformách, hornická hudba Barbora a delegace partnerských hornických měst z Krušnohoří. Navazuje na hornické slavnosti, které se v Krupce konaly před druhou světovou válkou.'],
+ ['Krupská smyčka','Turistický pochod hornickou krajinou, konaný od roku 1970.']];
+const VISIT=[
+ ['Štola Starý Martin a skanzen','Prohlídka s průvodcem po trase 1 000 m tam i zpět, asi 45 minut.',['ukázky ražení a vyztužování chodeb a dobývání cínové rudy na žíle Lukáš','Pramen štěstí a krápníková výzdoba','skupiny nejvýše 20 osob, děti od 5 let','pevná obuv a teplé oblečení, v podzemí je chladno','rezervace na rezervace.montanregion.cz, vstupenku vyzvedněte 15 minut předem']],
+ ['Příhraniční naučná hornická stezka','Asi 40 km dlouhá trasa z Krupky přes Komáří hůrku do Německa, s tabulemi u dolů, pinek a revírů.',[]],
+ ['Komáří hůrka','Lanovkou z Bohosudova až na hřeben: Velká pinka, důlní revíry Komáří hůrka a Günther, důlní vozík a kaple sv. Wolfganga.',[]],
+ ['Městské muzeum Krupka','U hradu, s historií města a dolování.',[]]];
+const XS=$('#xsec');
+const drawXS=()=>{const terr='M0 440 L180 432 L300 420 L420 360 L560 252 L700 160 L790 116 L838 98 L852 104 L866 116 L880 104 L900 100 L1000 126 L1000 560 L0 560Z';
+ let o=`<defs><linearGradient id="xsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="light-dark(#cfe6f2,#0c1420)"/><stop offset="1" stop-color="light-dark(#f4ead2,#1b2433)"/></linearGradient><linearGradient id="xrock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--rock2)"/><stop offset="1" stop-color="var(--rock)"/></linearGradient><pattern id="xstr" width="40" height="18" patternUnits="userSpaceOnUse"><path d="M0 9h40" stroke="#00000014" stroke-width="2"/><path d="M20 0v9M0 9v9M40 9v9" stroke="#0000000d"/></pattern><clipPath id="xclip"><path d="${terr}"/></clipPath></defs>
+ <rect width="1000" height="560" fill="url(#xsky)"/>
+ <path d="M0 330 C150 300 240 330 360 290 S600 170 700 120 S860 40 1000 60 V560 H0Z" fill="light-dark(#b9cdb5,#18261f)" opacity=".6"/>
+ <path d="${terr}" fill="url(#xrock)"/><path d="${terr}" fill="url(#xstr)"/>
+ <g clip-path="url(#xclip)"><path d="M560 560 C600 470 700 430 820 400 S980 380 1000 390 V560Z" fill="var(--gran)" opacity=".85"/>
+ <path d="M0 448 L180 440 L300 428 L420 368 L560 260 L700 168 L790 124 L1000 134" stroke="light-dark(#5c7a4e,#2b4a33)" stroke-width="16" fill="none"/>
+ <path d="M600 560 L760 150" stroke="var(--ore)" stroke-width="7"/><path d="M682 560 L850 130" stroke="var(--ore)" stroke-width="5"/><path d="M640 470 L700 455 L760 470" stroke="var(--ore)" stroke-width="3" fill="none"/>
+ <path d="M820 140 Q860 150 900 132 L900 160 Q860 175 822 160Z" fill="#00000030"/><g fill="#5b5046">${[0,1,2,3,4,5].map(i=>`<circle cx="${836+i*11}" cy="${150+(i%2)*6}" r="5"/>`).join('')}</g>
+ <rect x="488" y="276" width="214" height="26" fill="#1a1612"/><path d="M488 299 H702" stroke="#7a6a55" stroke-width="2"/>
+ <rect x="784" y="128" width="16" height="300" fill="#1a1612"/>
+ <rect x="318" y="430" width="482" height="20" fill="#1a1612"/><path class="flow" d="M790 444 H318" stroke="#5fb3e0" stroke-width="4" stroke-dasharray="10 8" fill="none"/>
+ <path d="M664 340 Q700 318 742 336 L756 398 Q712 414 668 400Z" fill="#1a1612"/>
+ <g class="flame"><path d="M690 398 q6 -22 12 -6 q4 -18 10 0 q4 -12 8 4Z" fill="#f08a24"/><path d="M696 398 q4 -12 8 -2 q4 -10 8 2Z" fill="#ffd25a"/></g>
+ <g transform="translate(728 398)"><circle cy="-30" r="5" fill="#e8d2b0"/><path d="M-5 -26 h10 l3 26 h-16Z" fill="#3d4f6a"/><path d="M-3 -35 h6 v-3 h-6Z" fill="#e8b23e"/></g>
+ </g>
+ <path d="M478 302 L520 300 L536 330 L440 342 Z" fill="light-dark(#a0907c,#5e5246)"/>
+ <path d="M760 128 L792 100 L824 128Z" fill="light-dark(#7a4a32,#4a2a22)"/><rect x="766" y="128" width="52" height="8" fill="light-dark(#6e4d33,#3b2a1e)"/>
+ <g transform="translate(930 100)"><rect x="-14" y="-34" width="28" height="34" fill="light-dark(#efe6d2,#5d5a50)"/><path d="M-18 -34 0 -52 18 -34Z" fill="light-dark(#9c4a32,#4a2a22)"/><path d="M0 -52v-10M-4 -58h8" stroke="#e8b23e" stroke-width="2.5"/></g>
+ <path d="M150 436 C220 425 300 418 360 392 S440 330 470 300" stroke="light-dark(#7a5a3a,#b89a72)" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+ <path d="M300 420 C290 432 270 438 230 442" stroke="#5fb3e0" stroke-width="6" fill="none"/>
+ <g transform="translate(250 418)"><rect x="-28" y="-30" width="50" height="30" fill="light-dark(#d9c8a8,#5d5446)"/><path d="M-32 -30 -3 -50 26 -30Z" fill="light-dark(#7a4a32,#4a2a22)"/><circle cx="34" cy="-12" r="14" fill="none" stroke="light-dark(#6e4d33,#a08060)" stroke-width="4"/><path d="M34 -26v28M20 -12h28" stroke="light-dark(#6e4d33,#a08060)" stroke-width="2.5"/><path d="M-18 -26v-12M-8 -26v-16M2 -26v-10" stroke="light-dark(#6e4d33,#a08060)" stroke-width="4"/></g>
+ <g transform="translate(110 432)"><rect x="-34" y="-36" width="60" height="36" fill="light-dark(#cdbfa8,#4f483d)"/><rect x="14" y="-74" width="14" height="74" fill="light-dark(#8a5a3a,#5a3a2a)"/><path class="smoke" d="M21 -78 q-10 -14 4 -26 q12 -12 0 -26" stroke="light-dark(#9a948a,#6a665f)" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/><rect x="-26" y="-24" width="14" height="14" fill="#f0a030"/></g>
+ <g transform="translate(40 440)">${[0,1,2].map(i=>`<g transform="translate(${i*26} ${-i*2})"><rect x="-10" y="-16" width="20" height="16" fill="light-dark(#efe6d2,#5d5a50)"/><path d="M-12 -16 0 -26 12 -16Z" fill="light-dark(#9c4a32,#4a2a22)"/></g>`).join('')}</g>
+ <g class="cart"><rect x="0" y="-14" width="22" height="12" rx="2" fill="#8a6a4a"/><circle cx="5" cy="0" r="3" fill="#333"/><circle cx="17" cy="0" r="3" fill="#333"/><animateTransform attributeName="transform" type="translate" values="500 298;670 298;500 298" dur="9s" repeatCount="indefinite"/></g>`;
+ o+=HS.map((h,i)=>`<g class="hs" tabindex="0" role="button" aria-label="${i+1}. ${esc(h.n)}" data-hs="${h.id}" transform="translate(${h.x} ${h.y})"><circle class="ring" r="${h.id===hsOn?27:0}" fill="#a8432f" opacity=".3"/><circle class="k" r="17" fill="${h.id===hsOn?'#a8432f':'light-dark(#fff,#13211c)'}" stroke="#a8432f" stroke-width="3"/><text y="6" text-anchor="middle" font-family="Inter" font-weight="700" font-size="17" fill="${h.id===hsOn?'#fff':'#a8432f'}">${i+1}</text></g>`).join('');
+ XS.innerHTML=o;
+ const h=HS.find(x=>x.id===hsOn);$('#xcard').innerHTML=`<h4><span class="n">${HS.indexOf(h)+1}</span>${esc(h.n)}</h4><p>${esc(h.d)}</p>`;
+ $('#xlist').innerHTML=HS.map((x,i)=>`<button class="${x.id===hsOn?'on':''}" data-hs="${x.id}">${i+1}. ${esc(x.n)}</button>`).join('')};
+let hsOn='zila';
+document.addEventListener('click',e=>{const h=e.target.closest('[data-hs]');if(h){hsOn=h.dataset.hs;drawXS();const n=document.querySelector(`#xsec [data-hs="${hsOn}"]`);if(e.target.closest('#xsec')&&n)n.focus()}});
+XS.addEventListener('keydown',e=>{const h=e.target.closest('[data-hs]');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();hsOn=h.dataset.hs;drawXS();const n=XS.querySelector(`[data-hs="${hsOn}"]`);n&&n.focus()}});
+drawXS();
+$('#revs').innerHTML=REV.map(r=>`<article class="rev"><div class="de">${esc(r.de)}</div><h4>${esc(r.n)}</h4><p>${esc(r.d)}</p><div class="tags">${r.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div><button class="btn ghost" data-showp="${r.p}">Ukázat na mapě</button></article>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-showp]');if(b){pcOn=null;selectPlace(b.dataset.showp,true)}});
+$('#mtl').innerHTML=MEV.map(([y,t])=>`<li><b>${esc(y)}</b><p>${esc(t)}</p></li>`).join('');
+const oreSvg=(a,b)=>`<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="light-dark(#e9e3d6,#1c1915)"/><path d="M10 50 L18 22 L32 12 L48 18 L56 40 L42 54Z" fill="${a}"/><path d="M18 22 L32 12 L34 34Z" fill="${b}"/><path d="M34 34 L48 18 L56 40Z" fill="${b}" opacity=".6"/><path d="M10 50 L34 34 L42 54Z" fill="#0003"/></svg>`;
+$('#ores').innerHTML=ORE.map(([n,f,d,a,b])=>`<div class="ore">${n==='Fluorit'&&has('p33')?`<img src="img/t/p33.jpg" alt="Fluorit" loading="lazy">`:oreSvg(a,b)}<div><h4>${esc(n)}<small>${esc(f)}</small></h4><p>${esc(d)}</p></div></div>`).join('');
+const drawGloss=()=>{const v=norm($('#gq').value.trim());const g=GLOSS.filter(([t,d])=>!v||norm(t+' '+d).includes(v));$('#gloss').innerHTML=g.length?g.map(([t,d])=>`<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join(''):'<div><dd>Výraz nenalezen. Zkuste jiné slovo.</dd></div>';$('#gcount').textContent=`${g.length} z ${GLOSS.length} výrazů`};
+$('#gq').addEventListener('input',drawGloss);
+$('#trad').innerHTML=TRAD.map(([h,p])=>`<div class="tr"><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('');
+$('#visit').innerHTML=VISIT.map(([h,p,l])=>`<div class="tr"><h4>${esc(h)}</h4><p>${esc(p)}</p>${l.length?`<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`).join('');
+drawGloss();
 
 /* ---------- nav highlight ---------- */
 const navIO=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));const a=document.querySelector(`#links a[href="#${en.target.id}"]`);if(a){const l=$('#links');l.scrollTo({left:a.offsetLeft-l.clientWidth/2+a.clientWidth/2})}}})},{rootMargin:'-45% 0px -50% 0px'});
